@@ -1,6 +1,6 @@
 Cette application est destinée uniquement aux conducteurs d'une smart EQ fortwo (chargeur 22 kW) et d'une Renault Zoé.
 
-Ces deux voitures électriques refusent de charger sur certaines bornes belges alors que d'autres voitures y chargent normalement. D'autres modèles sont cités par des sources, sans que l'application soit faite pour eux : smart EQ forfour, Twingo électrique et, selon des sources non confirmées, Renault Kangoo E-Tech, Nissan Townstar EV et Mercedes eCitan. Le chargeur embarqué de ces voitures semble exiger un conducteur neutre, absent des réseaux 3×230 V encore répandus à Bruxelles et autour.
+Ces deux voitures électriques refusent de charger sur certaines bornes belges alors que d'autres voitures y chargent normalement. Ce n'est pas une application générale sur les bornes : des relevés d'autres voitures fausseraient l'étude. Cinq autres modèles sont proposés car signalés avec le même problème : smart EQ forfour, Twingo électrique et, selon des sources non confirmées, Renault Kangoo E-Tech, Nissan Townstar EV et Mercedes eCitan. Le chargeur embarqué de ces voitures semble exiger un conducteur neutre, absent des réseaux 3×230 V encore répandus à Bruxelles et autour.
 
 Bornes Smart et Zoé aide à savoir où ça charge, et où ça ne charge pas.
 

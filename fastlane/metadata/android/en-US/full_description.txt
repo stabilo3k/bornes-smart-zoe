@@ -1,6 +1,6 @@
 This app is intended only for drivers of a smart EQ fortwo (22 kW charger) and a Renault Zoé.
 
-These two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. Other models are mentioned by sources, but the app is not made for them: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. The on-board charger of these cars seems to require a neutral conductor, which is missing on the 3×230 V grids still common in Brussels and around.
+These two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. This is not a general charging-point app: reports from other cars would skew the study. Five other models are offered because they are reported with the same problem: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. The on-board charger of these cars seems to require a neutral conductor, which is missing on the 3×230 V grids still common in Brussels and around.
 
 Bornes Smart and Zoé helps you find where it charges and where it does not.
 
