@@ -9,7 +9,7 @@ Application Android gratuite, libre et sans publicité : les conducteurs de **sm
 1. Sur ton téléphone Android, ouvre la **[dernière version](https://github.com/stabilo3k/bornes-smart-zoe/releases/latest)**.
 2. Descends jusqu'à « Assets » et touche le fichier **`BornesSmartZoe-….apk`** pour le télécharger.
 3. Ouvre le fichier téléchargé. Android demande d'autoriser l'installation depuis ce navigateur : accepte (« Installer des applications inconnues »), puis touche « Installer ».
-4. Au premier lancement, choisis ta voiture. Les relevés sont anonymes.
+4. Au premier lancement, choisis ta voiture. Les relevés sont sans nom ni plaque (identifiant aléatoire, pseudonyme).
 
 *English: open the [latest release](https://github.com/stabilo3k/bornes-smart-zoe/releases/latest) on your Android phone, download the `.apk` under "Assets", open it and allow installation from this browser. A listing on F-Droid has been requested.*
 

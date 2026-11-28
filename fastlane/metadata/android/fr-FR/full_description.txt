@@ -8,7 +8,7 @@ Bornes Smart et Zoé aide à savoir où ça charge, et où ça ne charge pas.
 • Carte colorée : vert (ça charge), rouge (ne charge pas), orange (essais opposés), gris (pas encore essayée).
 • Zones estimées (expérimentales) pour les bornes jamais essayées, d'après les relevés voisins.
 • Bouton « Bornes » : liste actuelle, bornes proches d'un relevé, toutes les bornes de la zone affichée, ou bornes à essayer près de vous.
-• Relevés partagés entre utilisatrices et utilisateurs, de façon anonyme : ni compte, ni nom, ni trajet.
+• Relevés partagés entre utilisatrices et utilisateurs, sous identifiant aléatoire (pseudonyme) : ni compte, ni nom, ni trajet.
 • Une FAQ qui explique le problème, ce qu'on sait, ce qu'on suppose, les pays concernés, un glossaire (IT, TT, TN…) et les solutions.
 • Deux voitures seulement (smart EQ fortwo, Renault Zoé) : les autres voitures sont volontairement exclues, car elles rendraient une borne « compatible » à tort.
 

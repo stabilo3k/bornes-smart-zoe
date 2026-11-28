@@ -8,7 +8,7 @@ Bornes Smart et Zoé helpt je te vinden waar het wel en waar het niet laadt.
 • Gekleurde kaart: groen (laadt), rood (laadt niet), oranje (tegenstrijdige tests), grijs (nog niet geprobeerd).
 • Geschatte zones (experimenteel) voor palen die niemand probeerde, op basis van nabije meldingen.
 • Knop « Bornes »: huidige lijst, palen bij een melding, alle palen op het scherm of palen om te proberen in de buurt.
-• Anonieme meldingen die gedeeld worden: geen account, geen naam, geen traject.
+• Gedeelde meldingen onder een willekeurig (gepseudonimiseerd) ID: geen account, geen naam, geen traject.
 • Een FAQ (in het Frans) die het probleem uitlegt, wat bekend is en wat vermoed wordt, welke landen betrokken zijn, een verklarende lijst (IT, TT, TN…) en mogelijke oplossingen.
 • Slechts twee wagens (smart EQ fortwo, Renault Zoé): andere wagens zijn bewust uitgesloten, omdat ze een paal ten onrechte « compatibel » zouden doen lijken.
 

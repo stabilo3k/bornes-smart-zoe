@@ -8,7 +8,7 @@ Bornes Smart and Zoé helps you find where it charges and where it does not.
 • Coloured map: green (charges), red (does not), orange (mixed results), grey (not tried yet).
 • Estimated zones (experimental) for chargers nobody has tried, based on nearby reports.
 • "Bornes" button: current list, chargers near a report, all chargers on screen, or chargers to try near you.
-• Anonymous reports shared between users: no account, no name, no trip.
+• Reports shared between users under a random (pseudonymous) ID: no account, no name, no trip.
 • An in-app FAQ (French) explaining the problem, what is known, what is assumed, which countries are affected, a glossary (IT, TT, TN…) and possible solutions.
 • Two cars only (smart EQ fortwo, Renault Zoé): other cars are deliberately excluded because they would wrongly make a charger look "compatible".
 
