@@ -1,6 +1,8 @@
 # Bornes Smart et Zoé
 
-Application Android gratuite, libre et sans publicité : les conducteurs de **Smart EQ, Renault Zoé** et voitures voisines signalent en deux touches si une borne belge a chargé ou non leur voiture (certaines refusent les réseaux 3×230 V sans neutre).
+> **Cette application est destinée uniquement aux conducteurs d'une smart EQ fortwo (chargeur 22 kW) et d'une Renault Zoé.** Si vous conduisez une autre voiture, elle n'est pas faite pour vous.
+
+Application Android gratuite, libre et sans publicité : les conducteurs de **smart EQ fortwo et de Renault Zoé** signalent en deux touches si une borne belge a chargé ou non leur voiture (certaines refusent les réseaux 3×230 V sans neutre).
 
 ## Installer l'application (Android)
 

@@ -1,4 +1,6 @@
-Sommige elektrische wagens weigeren te laden aan bepaalde openbare laadpalen in België, terwijl andere wagens er zonder problemen laden: de smart EQ fortwo en forfour (22 kW-lader), de Renault Zoé, de Twingo Electric en, volgens niet-bevestigde bronnen, de Renault Kangoo E-Tech, de Nissan Townstar EV en de Mercedes eCitan. De boordlader van deze wagens lijkt een nulleider nodig te hebben, die ontbreekt op de 3×230 V-netten die in Brussel en omgeving nog vaak voorkomen.
+Deze app is uitsluitend bestemd voor bestuurders van een smart EQ fortwo (22 kW-lader) en een Renault Zoé.
+
+Deze twee elektrische wagens weigeren te laden aan bepaalde openbare laadpalen in België, terwijl andere wagens er zonder problemen laden. Andere modellen worden door bronnen vermeld, maar de app is er niet voor gemaakt: smart EQ forfour, Twingo Electric en, volgens niet-bevestigde bronnen, Renault Kangoo E-Tech, Nissan Townstar EV en Mercedes eCitan. De boordlader van deze wagens lijkt een nulleider nodig te hebben, die ontbreekt op de 3×230 V-netten die in Brussel en omgeving nog vaak voorkomen.
 
 Bornes Smart et Zoé helpt je te vinden waar het wel en waar het niet laadt.
 
@@ -8,7 +10,7 @@ Bornes Smart et Zoé helpt je te vinden waar het wel en waar het niet laadt.
 • Knop « Bornes »: huidige lijst, palen bij een melding, alle palen op het scherm of palen om te proberen in de buurt.
 • Anonieme meldingen die gedeeld worden: geen account, geen naam, geen traject.
 • Een FAQ (in het Frans) die het probleem uitlegt, wat bekend is en wat vermoed wordt, welke landen betrokken zijn, een verklarende lijst (IT, TT, TN…) en mogelijke oplossingen.
-• Gesloten lijst van betrokken wagens: andere wagens zijn bewust uitgesloten, omdat ze een paal ten onrechte « compatibel » zouden doen lijken.
+• Slechts twee wagens (smart EQ fortwo, Renault Zoé): andere wagens zijn bewust uitgesloten, omdat ze een paal ten onrechte « compatibel » zouden doen lijken.
 
 Geen advertenties, geen tracking, geen Google-diensten. Kaartgegevens © OpenStreetMap-bijdragers, kaarttegels van OpenFreeMap. De meldingen worden gedeeld via een Supabase-server in de Europese Unie. De interface van de app is in het Frans.
 
