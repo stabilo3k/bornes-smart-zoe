@@ -49,4 +49,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json data/couverture-ocm.json 2>/dev/null || git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json
-          git diff --cached --quiet || git commit -m "Listes de bornes : mise à jour automatique (OSM chaque jour ; Bruxelles et Wallonie chaque dimanche)" && git push
+          git diff --cached --quiet || git commit -m "Listes de bornes : mise à jour automatique (OSM chaque jour ; Bruxelles et Wallonie chaque dimanche)" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done; exit 1
