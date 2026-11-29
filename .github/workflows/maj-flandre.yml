@@ -1,7 +1,8 @@
 name: maj-flandre
+# Essai du 29/11/2026 : le serveur flamand répond 403 aux machines GitHub (avec ou sans User-Agent explicite).
+# Planification retirée pour ne pas produire d'échecs mensuels ; la copie data/flandre-ac.json.gz est rafraîchie
+# à la main (téléchargement depuis un navigateur, puis maj/flandre_reduire.py). Ne pas contourner le blocage.
 on:
-  schedule:
-    - cron: "17 4 1 * *"
   workflow_dispatch:
 permissions:
   contents: write
