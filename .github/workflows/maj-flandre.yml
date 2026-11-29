@@ -15,7 +15,7 @@ jobs:
           mkdir -p /tmp/fl
           B='https://geoserver.gis.cloud.mow.vlaanderen.be/geoserver/beleid/wfs?SERVICE=WFS&version=2.0.0&request=GetFeature&typeNames=beleid:laadpunten_public&outputFormat=application%2Fjson&srsName=EPSG:4326&sortBy=evse&count=5000'
           for s in $(seq 0 5000 95000); do
-            curl -fsS --retry 3 --max-time 120 "$B&startIndex=$s" -o /tmp/fl/p$s.json
+            curl -fsS -A "bornes-smart-zoe (https://github.com/stabilo3k/bornes-smart-zoe)" --retry 3 --max-time 120 "$B&startIndex=$s" -o /tmp/fl/p$s.json
             python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/fl/p$s.json'))['features'] else 1)" || break
           done
           ls /tmp/fl | wc -l
