@@ -1,0 +1,18 @@
+{
+ "date": "2026-11-29",
+ "lignes": 89585,
+ "positions": 22411,
+ "positions_ac": 21416,
+ "communes": 285,
+ "stroom": {
+  "ac_3_phase": 80735,
+  "dc": 6024,
+  "ac_1_phase": 2826
+ },
+ "id_doubles": 39,
+ "exploitants_vides": 10,
+ "positions_ac_mixtes": 281,
+ "ac_mixtes_pct": 1.31,
+ "dc_kw_faible": 44,
+ "alertes": []
+}

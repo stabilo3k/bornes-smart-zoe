@@ -1,0 +1,31 @@
+name: maj-flandre
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  flandre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: "Télécharger la couche WFS (pages de 5000)"
+        run: |
+          mkdir -p /tmp/fl
+          B='https://geoserver.gis.cloud.mow.vlaanderen.be/geoserver/beleid/wfs?SERVICE=WFS&version=2.0.0&request=GetFeature&typeNames=beleid:laadpunten_public&outputFormat=application%2Fjson&srsName=EPSG:4326&sortBy=evse&count=5000'
+          for s in $(seq 0 5000 95000); do
+            curl -fsS --retry 3 --max-time 120 "$B&startIndex=$s" -o /tmp/fl/p$s.json
+            python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/fl/p$s.json'))['features'] else 1)" || break
+          done
+          ls /tmp/fl | wc -l
+      - name: "Réduire (AC, par position) et rapport de qualité"
+        run: python3 -I maj/flandre_reduire.py /tmp/fl data/flandre-ac.json.gz data/qualite-listes.json
+      - name: Publier
+        run: |
+          git config user.name "maj-donnees"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/flandre-ac.json.gz data/qualite-listes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Mise à jour mensuelle de la liste flamande"
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done; exit 1
