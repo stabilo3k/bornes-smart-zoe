@@ -4,7 +4,7 @@ Usage : python3 -I qualite_listes.py <flandre-complete.json> [sortie.json] [numb
 Écrit data/qualite-listes.json ; code de sortie 1 si un seuil d'alerte est dépassé.
 numberMatched (facultatif) = total annoncé par le serveur WFS : s'il diffère du nombre de lignes reçues, alerte (page perdue).
 La RÉFÉRENCE (clé « reference ») n'est mise à jour que par un passage SANS alerte : une alerte ne disparaît donc pas d'elle-même au passage suivant (contre-expertise Opus du 29/11, P2)."""
-import json, sys, math, collections, datetime
+import json, sys, math, collections, datetime, decimal
 # Seuils resserrés le 29/11 (valeurs du jour : id doubles 39, exploitants vides 10, DC <= 22 kW 44, AC mixtes 1,3 %)
 SEUILS = {"communes_min": 280, "lignes_hausse_max_pct": 10, "lignes_baisse_max_pct": 3, "id_doubles_max": 80,
           "exploitants_vides_max": 25, "ac_mixtes_max_pct": 3.0, "dc_faible_kw_max": 100,
@@ -12,13 +12,16 @@ SEUILS = {"communes_min": 280, "lignes_hausse_max_pct": 10, "lignes_baisse_max_p
 def charge(p):
     d = json.load(open(p)); F = d["fields"]
     return [dict(zip(F, r)) for r in d["rows"]]
+def arr5(x):
+    """Arrondi à 5 décimales IDENTIQUE à String.format("%.5f") de l'app (Java : moitié vers le haut sur l'écriture décimale la plus courte ; round() de Python arrondit la valeur binaire exacte : 354 écarts sur 4 438 couples mesurés le 29/11, passe Fable n° 31 P1-1)."""
+    return float(decimal.Decimal(repr(float(x))).quantize(decimal.Decimal("0.00001"), rounding=decimal.ROUND_HALF_UP))
 def mesures(R):
     C = collections.Counter
     sans_coord = [r for r in R if r.get("lat") is None or r.get("lon") is None]
     R0 = R
     R = [r for r in R if r.get("lat") is not None and r.get("lon") is not None]
     pos = collections.defaultdict(list)
-    for r in R: pos[(round(r["lat"], 5), round(r["lon"], 5))].append(r)
+    for r in R: pos[(arr5(r["lat"]), arr5(r["lon"]))].append(r)
     ids = C(r["id"] for r in R0)
     mixtes = sum(1 for v in pos.values() if len({x["stroom"] for x in v if x["stroom"] != "dc"}) > 1)
     ac = [k for k, v in pos.items() if any(x["stroom"] != "dc" for x in v)]

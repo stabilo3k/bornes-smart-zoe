@@ -32,7 +32,7 @@ def main(src, out, qual, attendu=None):
         print("ALERTE", m["alertes"]); sys.exit(1)
     P = collections.defaultdict(list)
     for r in R:
-        if r["stroom"] != "dc": P[(round(r["lat"], 5), round(r["lon"], 5))].append(r)
+        if r["stroom"] != "dc": P[(Q.arr5(r["lat"]), Q.arr5(r["lon"]))].append(r)
     sites = []
     for (la, lo), v in sorted(P.items()):
         ops = sorted({x["uitbater"] or "" for x in v})
