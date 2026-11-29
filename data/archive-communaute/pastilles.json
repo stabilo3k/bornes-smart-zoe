@@ -138,5 +138,250 @@
   "code": "bleue_74_230",
   "tested": true,
   "created_at": "2026-11-24"
+ },
+ {
+  "client_id": "p0c62d81f932c47fa",
+  "station_id": "osm-node-11559580948",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p0db97a304fbf4163",
+  "station_id": "osm-node-10911541092",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p1ebc0402b7ea4e5e",
+  "station_id": "bx-0c8c58bc-6774-11ed-a5eb-42010aa40fc0",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p212af7b7661e49b6",
+  "station_id": "ra182-wemmel",
+  "code": "aucune",
+  "tested": true,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p2d64eca4c81a4c5e",
+  "station_id": "bx-31f6d042-4545-11ed-a315-42010aa40048",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p3299c34ce14a4a70",
+  "station_id": "bx-f49d5918-6773-11ed-a8ac-42010aa40fc0",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p361bfa2f71bc4943",
+  "station_id": "bx-9b9d8936-7508-11ec-8bed-42010a84005e",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p3621dc2d09ee4061",
+  "station_id": "osm-node-11811526636",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p388286ea4f2a4735",
+  "station_id": "osm-23",
+  "code": "aucune",
+  "tested": true,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p3d02fca8b4ec4ba6",
+  "station_id": "osm-node-8702358505",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p627f81b10d584316",
+  "station_id": "bx-3b9aa37a-d341-11eb-a90a-42010a84007a",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p68ad696c866c449b",
+  "station_id": "osm-node-10270123173",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p6c6fcd7ada5a4cd1",
+  "station_id": "bx-2ac44a56-e936-11ea-bdee-42010a840014",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p732d1e487aba4790",
+  "station_id": "osm-node-11343223135",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pc773a55dbff1405b",
+  "station_id": "osm-node-11299729036",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pdbaf028a9cd24237",
+  "station_id": "osm-23",
+  "code": "bleue_74_230",
+  "tested": true,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pebb99eabcac64371",
+  "station_id": "osm-node-9864018222",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pecd31c94f7934e22",
+  "station_id": "vanermengem-jette",
+  "code": "bleue_74_230",
+  "tested": true,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pf601c8284e374f47",
+  "station_id": "osm-node-10893214688",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "pfb8827ae583a4240",
+  "station_id": "osm-node-8256132933",
+  "code": "verte",
+  "tested": false,
+  "created_at": "2026-11-25"
+ },
+ {
+  "client_id": "p278daeccb6004239",
+  "station_id": "osm-31",
+  "code": "verte",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p2a900ca313154cff",
+  "station_id": "osm-2",
+  "code": "aucune",
+  "tested": false,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p326b21ad4745430b",
+  "station_id": "bx-f49d5918-6773-11ed-a8ac-42010aa40fc0",
+  "code": "blanche",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p5173df205fe74738",
+  "station_id": "osm-20",
+  "code": "bleue_11_400",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p60e0ba6f63404c3f",
+  "station_id": "user-3bf4746c-53c",
+  "code": "aucune",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p645bce77f6e2445d",
+  "station_id": "osm-32",
+  "code": "blanche",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p738617c7f1ee4065",
+  "station_id": "bx-9b9d8936-7508-11ec-8bed-42010a84005e",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p7cf50073e4e94289",
+  "station_id": "osm-14",
+  "code": "aucune",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p7e725d23c06f47a5",
+  "station_id": "osm-28",
+  "code": "bleue_11_400",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p94a838257b594dbe",
+  "station_id": "fl-50.90051,4.31550,TotalEnergies",
+  "code": "blanche",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p9e1fe4219a2041af",
+  "station_id": "osm-33",
+  "code": "bleue_74_230",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "pb42170822c7a4b3b",
+  "station_id": "osm-19",
+  "code": "bleue_11_400",
+  "tested": false,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "pfa0f76c7038f4717",
+  "station_id": "osm-6",
+  "code": "verte",
+  "tested": true,
+  "created_at": "2026-11-26"
+ },
+ {
+  "client_id": "p2eac5ae292a84963",
+  "station_id": "osm-node-9310845456",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-27"
+ },
+ {
+  "client_id": "pbfe2848e229f409a",
+  "station_id": "bx-3129444e-5be2-11ec-aa69-42010a840040",
+  "code": "blanche",
+  "tested": false,
+  "created_at": "2026-11-27"
  }
 ]
