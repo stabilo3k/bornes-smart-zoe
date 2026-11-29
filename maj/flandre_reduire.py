@@ -13,7 +13,7 @@ def lire(p):
                 q = ft["properties"]
                 R.append({"id": q["uniek_identificatienummer"], "uitbater": q["uitbater"], "kw": q["maximaal_vermogen_kw"],
                           "stroom": q["stroomtype"], "lat": q["latitude"], "lon": q["longitude"], "gemeente": q["gemeente"],
-                          "adres": q["adres"], "evse": q["evse"]})
+                          "adres": q["adres"], "evse": q["evse"], "toegang": q["toegankelijkheid"]})
         return R
     return Q.charge(p)
 def main(src, out, qual):
@@ -35,12 +35,13 @@ def main(src, out, qual):
         sites.append({"lat": la, "lon": lo, "op": ops[0] if len(ops) == 1 else "; ".join(ops), "n": len(v),
                       "kw": max((x["kw"] or 0) for x in v),
                       "c": "".join(sorted({"1" if x["stroom"] == "ac_1_phase" else "3" for x in v})),
-                      "adr": v[0]["adres"], "com": v[0]["gemeente"]})
+                      "adr": v[0]["adres"], "com": v[0]["gemeente"],
+                      "s": 1 if any((x.get("toegang") or "publiek") != "publiek" for x in v) else 0})
     if prev and prev.get("positions_ac") and abs(len(sites) - prev["positions_ac"]) > 0.1 * prev["positions_ac"]:
         print("ALERTE variation > 10 %"); sys.exit(1)
     d = {"source": "Departement Mobiliteit en Openbare Werken, Vlaanderen — Modellicentie voor gratis hergebruik",
          "mention": "Bron: Departement Mobiliteit en Openbare Werken", "date": datetime.date.today().isoformat(),
-         "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri), pas une mesure ; une entrée = une position",
+         "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri), pas une mesure ; s = 1 si au moins un point semi-public ; une entrée = une position",
          "sites": sites}
     with gzip.open(out, "wt", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     m["positions_ac"] = len(sites)
