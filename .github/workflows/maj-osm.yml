@@ -32,7 +32,7 @@ jobs:
         if: always() && steps.hebdo.outputs.oui == '1'
         continue-on-error: true
         run: |
-          pip install pyproj
+          pip install "pyproj==3.7.2"
           python3 maj/make_wal.py data/bornes-wallonie.new.json && mv data/bornes-wallonie.new.json data/bornes-wallonie.json
           python3 -c "import json; m=json.load(open('data/meta.json', encoding='utf-8')); m['wal']='bornes-wallonie.json'; json.dump(m, open('data/meta.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)"
       - name: Publication des listes (garde-fous −10 % / +25 %, date d'entrée, empreintes, état)
