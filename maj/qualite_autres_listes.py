@@ -2,7 +2,9 @@
 """Rapport de qualité des listes Bruxelles, Wallonie et OSM (lecture seule, sans réseau).
 Usage : python3 -I maj/qualite_autres_listes.py [data] [sortie.json]
 Écrit data/qualite-listes-autres.json ; code de sortie 1 si un seuil d'alerte est dépassé.
-Les valeurs de phases (Bruxelles) et de courant (Wallonie) sont des DÉCLARATIONS, jamais des mesures."""
+Les valeurs de phases (Bruxelles) et de courant (Wallonie) sont des DÉCLARATIONS, jamais des mesures.
+« positions_identiques_meme_exploitant » est compté à 4 décimales (≈ 11 m) ; la liste flamande (qualite_listes.py) l'est à 5 : bases différentes, ne pas les comparer.
+La RÉFÉRENCE (clé « reference ») n'avance que sur un passage SANS alerte (contre-expertise Opus du 29/11)."""
 import json, sys, math, collections, datetime, os
 S = {"bxl": {"vides_pct": 2.0, "variation_pct": 10, "bbox": (50.76, 50.92, 4.24, 4.50)},
      "wal": {"vides_pct": 3.0, "variation_pct": 10, "bbox": (49.45, 50.85, 2.8, 6.45)},
@@ -61,11 +63,13 @@ def alertes(cur, prev):
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "data"
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(d, "qualite-listes-autres.json")
-    prev = None
-    try: prev = json.load(open(out)).get("listes")
+    old = {}
+    try: old = json.load(open(out))
     except Exception: pass
+    prev = old.get("reference") or (old.get("listes") if not old.get("alertes") else None)
     cur = charge(d)
     res = {"date": datetime.date.today().isoformat(), "listes": cur, "alertes": alertes(cur, prev)}
+    res["reference"] = prev if (res["alertes"] and prev) else cur
     json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     sys.exit(1 if res["alertes"] else 0)

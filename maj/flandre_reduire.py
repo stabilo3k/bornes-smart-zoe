@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Réduit la couche WFS flamande (beleid:laadpunten_public) : AC seulement, un enregistrement par position.
-Usage : python3 maj/flandre_reduire.py <dossier de pages p*.json | fichier compact> <sortie.json.gz> <qualite.json>
+Usage : python3 maj/flandre_reduire.py <dossier de pages p*.json | fichier compact> <sortie.json.gz> <qualite.json> [numberMatched]
+numberMatched = total annoncé par le serveur (facultatif mais recommandé : détecte une page perdue).
+Sortie : une entrée par POSITION AC (5 décimales) : n = nombre de lignes AC (EVSE AC) ; kw = puissance MAXIMALE de la position
+(pas la somme ; pour une position mono+tri elle vient du triphasé) ; op = exploitant, « A; B » si plusieurs, vide si inconnu.
 Source : Departement Mobiliteit en Openbare Werken (Modellicentie voor gratis hergebruik)."""
 import json, sys, os, glob, gzip, collections, datetime
 sys.path.insert(0, os.path.dirname(__file__))
@@ -16,15 +19,16 @@ def lire(p):
                           "adres": q["adres"], "evse": q["evse"], "toegang": q["toegankelijkheid"]})
         return R
     return Q.charge(p)
-def main(src, out, qual):
+def main(src, out, qual, attendu=None):
+    attendu = int(attendu) if attendu else None
     R = lire(src)
     m = Q.mesures(R)
     prev = None
     try: prev = json.load(open(qual))
     except Exception: pass
-    m["alertes"] = Q.alertes(m, prev)
+    m["alertes"] = Q.alertes(m, Q.reference_de(prev), attendu)
     if m["alertes"]:
-        json.dump(m, open(qual, "w"), ensure_ascii=False, indent=1)
+        Q.ecrire(qual, m, prev)  # la référence n'avance pas
         print("ALERTE", m["alertes"]); sys.exit(1)
     P = collections.defaultdict(list)
     for r in R:
@@ -37,14 +41,17 @@ def main(src, out, qual):
                       "c": "".join(sorted({"1" if x["stroom"] == "ac_1_phase" else "3" for x in v})),
                       "adr": v[0]["adres"], "com": v[0]["gemeente"],
                       "s": 1 if any((x.get("toegang") or "publiek") != "publiek" for x in v) else 0})
-    if prev and prev.get("positions_ac") and abs(len(sites) - prev["positions_ac"]) > 0.1 * prev["positions_ac"]:
+    ref = Q.reference_de(prev)
+    if ref and ref.get("positions_ac") and abs(len(sites) - ref["positions_ac"]) > 0.1 * ref["positions_ac"]:
+        m["alertes"] = ["variation positions AC > 10 %"]
+        Q.ecrire(qual, m, prev)  # même comportement que l'alerte « lignes » : rapport écrit, référence inchangée
         print("ALERTE variation > 10 %"); sys.exit(1)
     d = {"source": "Departement Mobiliteit en Openbare Werken, Vlaanderen — Modellicentie voor gratis hergebruik",
          "mention": "Bron: Departement Mobiliteit en Openbare Werken", "date": datetime.date.today().isoformat(),
-         "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri), pas une mesure ; s = 1 si au moins un point semi-public ; une entrée = une position",
+         "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri, 13 = les deux), pas une mesure ; s = 1 si au moins un point semi-public ; une entrée = une position ; n = nombre de lignes AC (EVSE AC) ; kw = puissance MAXIMALE de la position (pas la somme) ; op = « A; B » si plusieurs exploitants",
          "sites": sites}
     with gzip.open(out, "wt", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     m["positions_ac"] = len(sites)
-    json.dump(m, open(qual, "w"), ensure_ascii=False, indent=1)
+    Q.ecrire(qual, m, prev)
     print(len(sites), "sites ->", out)
-if __name__ == "__main__": main(*sys.argv[1:4])
+if __name__ == "__main__": main(*sys.argv[1:5])
