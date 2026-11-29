@@ -16,6 +16,12 @@
   "bornes-wallonie.json": {
    "sha256": "884f70a50eea4cfec539e2b1916a3866b93d1424f4cc48336966f97c93b5357c",
    "n": 3533
+  },
+  "flandre-ac.json.gz": {
+   "sha256": "089c8e4b93b1b4b38e3def80893a0eda54a348d9e734021f06dc26e5df5bd5f8",
+   "n": 21416,
+   "date": "2026-11-29"
   }
- }
+ },
+ "fla": "flandre-ac.json.gz"
 }

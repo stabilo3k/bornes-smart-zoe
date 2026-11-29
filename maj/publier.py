@@ -95,6 +95,19 @@ def main():
         if os.path.exists(chemin):
             b = open(chemin, "rb").read()
             meta["files"][nom] = {"sha256": hashlib.sha256(b).hexdigest(), "n": len(json.loads(b.decode("utf-8"))[cle])}
+    # Flandre (copie mensuelle AC, rafraîchie à la main) : empreinte et nombre de positions pour la mise à jour de l'app (facultative côté app)
+    fl = os.path.join(DATA, "flandre-ac.json.gz")
+    if os.path.exists(fl):
+        import gzip
+        b = open(fl, "rb").read()
+        try:
+            j = json.loads(gzip.decompress(b).decode("utf-8"))
+            meta["fla"] = "flandre-ac.json.gz"
+            meta["files"]["flandre-ac.json.gz"] = {"sha256": hashlib.sha256(b).hexdigest(), "n": len(j["sites"]), "date": j.get("date", "")}
+        except Exception as e:
+            meta.pop("fla", None); print("Flandre ignorée dans meta.json :", e)
+    else:
+        meta.pop("fla", None)
     json.dump(meta, open(meta_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(etat, open(os.path.join(DATA, "etat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(etat, ensure_ascii=False))
