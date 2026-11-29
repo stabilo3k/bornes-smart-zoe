@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "listes": {
+  "bxl": {
+   "n": 1752,
+   "avec_position": 1752,
+   "id_doubles": 0,
+   "sans_exploitant": 0,
+   "sans_exploitant_pct": 0.0,
+   "hors_boite": 0,
+   "positions_identiques_meme_exploitant": 1,
+   "paires_exploitants_differents_10m": 3,
+   "phases_declarees": {
+    "AC_1_PHASE": 1021,
+    "AC_3_PHASE": 658,
+    "AC_3_PHASE;DC": 20,
+    "AC_1_PHASE;AC_3_PHASE;DC": 2,
+    "DC": 40,
+    "AC_1_PHASE;AC_3_PHASE": 11
+   }
+  },
+  "wal": {
+   "n": 3533,
+   "avec_position": 3533,
+   "id_doubles": 0,
+   "sans_exploitant": 32,
+   "sans_exploitant_pct": 0.91,
+   "hors_boite": 0,
+   "positions_identiques_meme_exploitant": 2,
+   "paires_exploitants_differents_10m": 4,
+   "courant_declare": {
+    "AC": 2958,
+    "DC": 575
+   }
+  },
+  "osm": {
+   "n": 6080,
+   "avec_position": 6080,
+   "id_doubles": 0,
+   "sans_exploitant": 2184,
+   "sans_exploitant_pct": 35.92,
+   "hors_boite": 0,
+   "positions_identiques_meme_exploitant": 211,
+   "paires_exploitants_differents_10m": 63
+  }
+ },
+ "alertes": []
+}

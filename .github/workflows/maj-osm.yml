@@ -44,10 +44,18 @@ jobs:
         env:
           OCM_API_KEY: ${{ secrets.OCM_API_KEY }}
         run: python3 maj/ocm_couverture.py data/bornes-be-osm.json data/couverture-ocm.json
+      - name: Rapport de qualité Bruxelles, Wallonie, OSM (échoue si un seuil est dépassé ; la publication suivante a lieu quand même)
+        id: qualite
+        if: always()
+        continue-on-error: true
+        run: python3 -I maj/qualite_autres_listes.py data
       - name: Publication (les autres fichiers sont publiés même si une source échoue)
         if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json data/couverture-ocm.json 2>/dev/null || git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json
+          git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json data/couverture-ocm.json data/qualite-listes-autres.json 2>/dev/null || git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json
           git diff --cached --quiet || git commit -m "Listes de bornes : mise à jour automatique (OSM chaque jour ; Bruxelles et Wallonie chaque dimanche)" || exit 0
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done; exit 1
+      - name: Alerte qualité (rend le passage rouge si un seuil est dépassé)
+        if: always() && steps.qualite.outcome == 'failure'
+        run: echo "Seuil de qualité dépassé : voir data/qualite-listes-autres.json" && exit 1
