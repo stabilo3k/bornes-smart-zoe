@@ -1,6 +1,6 @@
 # Mise à jour des listes de bornes : OpenStreetMap Belgique (extrait Geofabrik, sans Overpass) chaque jour ; Bruxelles Mobilité (CC BY) et Service public de Wallonie (CC BY 4.0) chaque dimanche (et à la demande), pour ne pas solliciter ces services plus que nécessaire.
 # Chaque source est indépendante : l'échec d'une étape laisse l'ancien fichier en place. Rythme quotidien provisoire, à ralentir (hebdomadaire) quand les résultats seront stables.
-# À placer dans le dépôt public par P.F. (rien n'est poussé par Claude). Données : © contributeurs OpenStreetMap, ODbL.
+# Fichier du dépôt public. Données : © contributeurs OpenStreetMap, ODbL.
 name: maj-donnees
 on:
   schedule: [{cron: "17 4 * * *"}]     # chaque jour, 04 h 17 UTC

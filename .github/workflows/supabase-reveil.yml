@@ -3,7 +3,7 @@
 name: supabase-reveil
 on:
   schedule:
-    - cron: "23 6 * * 1,4"   # lundi et jeudi, 06:23 UTC
+    - cron: "23 6 * * *"   # chaque jour, 06:23 UTC (Fable n°31 : une fausse série de relevés ne reste plus 3 jours sans alerte)
   workflow_dispatch: {}
 permissions:
   contents: read
