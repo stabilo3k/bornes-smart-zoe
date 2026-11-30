@@ -20,7 +20,10 @@ jobs:
           || curl -fsSL --connect-timeout 30 --retry 3 --retry-all-errors --retry-delay 30 -o belgium.osm.pbf https://download.openstreetmap.fr/extracts/europe/belgium-latest.osm.pbf
       - run: osmium tags-filter belgium.osm.pbf nwr/amenity=charging_station -o bornes.osm.pbf
       - run: osmium export bornes.osm.pbf -f geojsonseq --add-unique-id=type_id -o bornes.geojsonl --overwrite
-      - run: python3 maj/extract_bornes_osm.py --geojsonseq bornes.geojsonl data/bornes-be-osm.json data/meta.json
+      - id: osm
+        run: python3 maj/extract_bornes_osm.py --geojsonseq bornes.geojsonl data/bornes-be-osm.json data/meta.json
+      - name: Date du dernier succès OSM (alerte d'âge)
+        run: python3 -I maj/fraicheur.py osm
       - id: hebdo
         if: always()
         run: echo "oui=$([ "$(date -u +%u)" = 7 ] || [ "${{ github.event_name }}" = workflow_dispatch ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
@@ -28,14 +31,21 @@ jobs:
         id: bxl
         if: always() && steps.hebdo.outputs.oui == '1'
         continue-on-error: true
-        run: python3 maj/make_bxl.py data/bornes-bruxelles.new.json && mv data/bornes-bruxelles.new.json data/bornes-bruxelles.json
+        run: |
+          set -e
+          python3 maj/make_bxl.py data/bornes-bruxelles.new.json
+          mv data/bornes-bruxelles.new.json data/bornes-bruxelles.json
+          python3 -I maj/fraicheur.py bxl
       - name: Wallonie (SPW, CC BY 4.0)
         id: wal
         if: always() && steps.hebdo.outputs.oui == '1'
         continue-on-error: true
         run: |
+          set -e   # 30/11 : un échec de make_wal.py ne passe plus au vert (le « && » en milieu de script ne l'arrêtait pas)
           pip install "pyproj==3.7.2"
-          python3 maj/make_wal.py data/bornes-wallonie.new.json && mv data/bornes-wallonie.new.json data/bornes-wallonie.json
+          python3 maj/make_wal.py data/bornes-wallonie.new.json
+          mv data/bornes-wallonie.new.json data/bornes-wallonie.json
+          python3 -I maj/fraicheur.py wal
           python3 -c "import json; m=json.load(open('data/meta.json', encoding='utf-8')); m['wal']='bornes-wallonie.json'; json.dump(m, open('data/meta.json','w', encoding='utf-8'), ensure_ascii=False, indent=1)"
       - name: Publication des listes (garde-fous −10 % / +25 %, date d'entrée, empreintes, état)
         if: always()
@@ -55,7 +65,7 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json data/couverture-ocm.json data/qualite-listes-autres.json 2>/dev/null || git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json
+          git add data/bornes-be-osm.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json data/couverture-ocm.json data/qualite-listes-autres.json data/fraicheur.json 2>/dev/null || git add data/bornes-be-osm.json data/fraicheur.json data/bornes-bruxelles.json data/bornes-wallonie.json data/meta.json data/vues.json data/etat.json
           git diff --cached --quiet || git commit -m "Listes de bornes : mise à jour automatique (OSM chaque jour ; Bruxelles et Wallonie chaque dimanche)" || exit 0
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done; exit 1
       - name: Alerte source (rend le passage rouge si Bruxelles ou la Wallonie a échoué, après publication des autres fichiers)

@@ -1,0 +1,13 @@
+# Alerte d'ÂGE des listes (30/11/2026) : échoue, donc GitHub notifie, si une liste n'a pas été rafraîchie à temps
+# (OSM 3 jours, Bruxelles et Wallonie 10 jours, Flandre 45 jours). Lecture seule, aucune requête réseau, aucune donnée enregistrée.
+name: alerte-age-listes
+on:
+  schedule: [{cron: "41 7 * * *"}]   # chaque jour, 07 h 41 UTC
+  workflow_dispatch: {}
+permissions: {contents: read}
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 -I maj/alerte_age_listes.py
