@@ -30,6 +30,10 @@ def main(src, out, qual, attendu=None):
     if m["alertes"]:
         Q.ecrire(qual, m, prev)  # la référence n'avance pas
         print("ALERTE", m["alertes"]); sys.exit(1)
+    inconnus = sorted({str(r["stroom"]) for r in R if r["stroom"] not in ("ac_1_phase", "ac_3_phase", "dc")})
+    if inconnus:  # un nouveau type de courant ne doit pas passer en silence pour de l'AC
+        m["alertes"] = ["stroomtype inconnu : " + ", ".join(inconnus)]
+        Q.ecrire(qual, m, prev); print("ALERTE", m["alertes"]); sys.exit(1)
     P = collections.defaultdict(list)
     for r in R:
         if r["stroom"] != "dc": P[(Q.arr5(r["lat"]), Q.arr5(r["lon"]))].append(r)
