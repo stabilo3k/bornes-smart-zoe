@@ -6,9 +6,9 @@ Les valeurs de phases (Bruxelles) et de courant (Wallonie) sont des DÉCLARATION
 « positions_identiques_meme_exploitant » est compté à 4 décimales (≈ 11 m) ; la liste flamande (qualite_listes.py) l'est à 5 : bases différentes, ne pas les comparer.
 La RÉFÉRENCE (clé « reference ») n'avance que sur un passage SANS alerte (contre-expertise Opus du 29/11)."""
 import json, sys, math, collections, datetime, os
-S = {"bxl": {"vides_pct": 2.0, "variation_pct": 10, "bbox": (50.76, 50.92, 4.24, 4.50)},
-     "wal": {"vides_pct": 3.0, "variation_pct": 10, "bbox": (49.45, 50.85, 2.8, 6.45)},
-     "osm": {"vides_pct": 55.0, "variation_pct": 10, "bbox": (49.4, 51.6, 2.5, 6.5)}}
+S = {"bxl": {"vides_pct": 2.0, "variation_pct": 10, "plancher": 1500, "bbox": (50.76, 50.92, 4.24, 4.50)},
+     "wal": {"vides_pct": 3.0, "variation_pct": 10, "plancher": 3000, "bbox": (49.45, 50.85, 2.8, 6.45)},
+     "osm": {"vides_pct": 55.0, "variation_pct": 10, "plancher": 5000, "bbox": (49.4, 51.6, 2.5, 6.5)}}
 def dist_m(a, b):
     return math.hypot((a[0]-b[0])*111320, (a[1]-b[1])*111320*math.cos(math.radians(a[0])))
 def paires(pts, seuil=10):
@@ -55,6 +55,7 @@ def alertes(cur, prev):
     for k, m in cur.items():
         s = S[k]
         if m["sans_exploitant_pct"] > s["vides_pct"]: a.append("%s : sans exploitant %.1f %%" % (k, m["sans_exploitant_pct"]))
+        if m["n"] < s["plancher"]: a.append("%s : %d lignes sous le plancher absolu %d" % (k, m["n"], s["plancher"]))  # 30/11 : une liste vidée ne doit jamais passer en silence
         if m["hors_boite"]: a.append("%s : %d hors boîte" % (k, m["hors_boite"]))
         if m["id_doubles"]: a.append("%s : %d identifiants en double" % (k, m["id_doubles"]))
         p = (prev or {}).get(k, {}).get("n")
