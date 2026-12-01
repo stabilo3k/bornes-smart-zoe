@@ -45,7 +45,7 @@ def valide(table, r):
         return False
     if table == "releves":
         return _geo(r) and r.get("result") in ("OK", "REFUS", "LIMITE") and r.get("current") in (None, "", "AC", "DC", "?") and r.get("car") in CARS | {None, ""} \
-            and (r.get("kw") is None or (isinstance(r["kw"], (int, float)) and not isinstance(r["kw"], bool) and 0 < r["kw"] <= 400)) and r.get("motif") in (None, "", "voyant", "eteinte", "badge", "carte", "erreur")
+            and (r.get("kw") is None or (isinstance(r["kw"], (int, float)) and not isinstance(r["kw"], bool) and 0 < r["kw"] <= 400)) and r.get("motif") in (None, "", "voyant", "voyant_rouge", "eteinte", "badge", "carte", "erreur")
     if table == "pastilles":
         return r.get("code") in CODES and isinstance(r.get("tested"), bool)
     return _geo(r) and (r.get("points") is None or isinstance(r["points"], int)) and (r.get("plugs") is None or isinstance(r["plugs"], int)) and (r.get("kw") is None or isinstance(r["kw"], (int, float))) \
