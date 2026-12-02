@@ -1,9 +1,11 @@
-# Archive cumulative et anonyme des relevés, fiches et pastilles du serveur (colonnes publiques, jamais « device »), pour qu'ils
+# Archive cumulative (identifiant de ligne aléatoire, jamais l'identifiant du téléphone) des relevés, fiches et pastilles du serveur (colonnes publiques, jamais « device »), pour qu'ils
 # survivent à la purge de 3 ans du serveur. Chaque dimanche ; ajout seul ; ne touche pas à app/.
 name: archive-communaute
+# SUSPENDU le 02/12/2026 (décision de P.F., RGPD) : plus de publication planifiée tant que moins de 5 personnes ont contribué.
+# La collecte sur le serveur continue. Pour reprendre : mettre à jour PRIVACY.md, puis rétablir le déclencheur ci-dessous.
 on:
-  schedule:
-    - cron: "47 5 * * 0"   # dimanche, 05:47 UTC
+  # schedule:
+  #   - cron: "47 5 * * 0"   # dimanche, 05:47 UTC (désactivé)
   workflow_dispatch: {}
 permissions:
   contents: write

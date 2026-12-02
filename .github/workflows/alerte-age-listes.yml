@@ -11,4 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 -I maj/alerte_age_listes.py
-      - run: python3 -I maj/alerte_releves.py   # FB7 : aucun relevé depuis 7 jours (+ 3 jours de décalage de l'archive hebdomadaire)
+      # 02/12/2026 : alerte « aucun relevé » suspendue avec la publication de l'archive (elle lit l'archive, qui n'est plus mise à jour)
+      # - run: python3 -I maj/alerte_releves.py   # FB7 : aucun relevé depuis 7 jours (+ 3 jours de décalage de l'archive hebdomadaire)

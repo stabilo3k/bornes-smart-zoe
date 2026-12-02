@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Archive anonyme et cumulative des données communautaires du serveur Supabase (releves, pastilles, fiches).
+"""Archive cumulative (identifiants de ligne aléatoires, sans nom ni identifiant de téléphone) des données communautaires du serveur Supabase (releves, pastilles, fiches).
+
+SUSPENDU le 02/12/2026 : la publication planifiée est désactivée (voir archive-communaute.yml) tant que moins de 5 personnes ont contribué.
 
 Pourquoi : le serveur supprime les relevés, fiches et pastilles après 3 ans (tâche pg_cron `purge-donnees`). Ce script copie les
 colonnes publiques (jamais la colonne `device`) dans data/archive-communaute/*.json, en AJOUT SEUL : une ligne déjà archivée n'est
