@@ -8,6 +8,10 @@ colonnes publiques (jamais la colonne `device`) dans data/archive-communaute/*.j
 jamais supprimée, même si elle disparaît du serveur. Licence des données : ODbL 1.0 (voir DATA-LICENCE.md).
 Effacement sur demande : les identifiants de ligne (client_id) listés dans data/archive-communaute/exclusions.json sont retirés de
 l'archive et jamais réarchivés (voir PRIVACY.md). Le fichier ne contient que des identifiants de ligne, aucune autre donnée.
+Depuis le 02/12/2026 la lecture anonyme de la table des relevés et de releves_saines est FERMÉE : les relevés sont lus par la fonction serveur
+export_sauvegarde(p_jeton), avec le jeton du secret de dépôt EXPORT_JETON (variable d'environnement du même nom ; jamais écrit dans un fichier ni affiché).
+Sans ce secret, l'archivage des relevés s'arrête avec un message clair (pastilles et fiches restent lues par l'API publique).
+Limite connue : la fonction ne renvoie pas encore les colonnes kw et motif (voir docs privés) ; les nouvelles lignes les omettent jusqu'à son extension.
 La clé ci-dessous est la clé PUBLIABLE de l'application (publique par conception ; accès limité par les règles de la base).
 """
 import datetime, json, os, re, sys, urllib.request
@@ -68,7 +72,22 @@ def minimiser(table, r):
             r[k] = round(r[k], 5)
     return r
 
+def fetch_export(table):
+    """Relevés via la fonction serveur export_sauvegarde (jeton en variable d'environnement, jamais affiché)."""
+    jeton = os.environ.get("EXPORT_JETON", "")
+    if not jeton:
+        sys.exit("EXPORT_JETON absent : les relevés ne se lisent plus par l'API publique (fermée le 02/12/2026) ; ajouter le secret EXPORT_JETON au dépôt")
+    req = urllib.request.Request(f"{URL}/rest/v1/rpc/export_sauvegarde", data=json.dumps({"p_jeton": jeton}).encode("utf-8"), method="POST",
+        headers={"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        d = json.load(r)
+    if not isinstance(d, dict) or not isinstance(d.get(table), list):
+        sys.exit(f"réponse inattendue de export_sauvegarde pour {table}")
+    return sorted(d[table], key=lambda r: str(r.get("client_id")))
+
 def fetch(table, cols):
+    if table == "releves":
+        return fetch_export(table)
     rows, start = [], 0
     while True:
         req = urllib.request.Request(

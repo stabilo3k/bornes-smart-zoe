@@ -2,7 +2,7 @@
 # survivent à la purge de 3 ans du serveur. Chaque dimanche ; ajout seul ; ne touche pas à app/.
 name: archive-communaute
 # SUSPENDU le 02/12/2026 (décision de P.F., RGPD) : plus de publication planifiée tant que moins de 5 personnes ont contribué.
-# La collecte sur le serveur continue. Pour reprendre : mettre à jour PRIVACY.md, puis rétablir le déclencheur ci-dessous.
+# La collecte sur le serveur continue. Pour reprendre : mettre à jour PRIVACY.md, créer le secret EXPORT_JETON dans ce dépôt, puis rétablir le déclencheur ci-dessous.
 on:
   # schedule:
   #   - cron: "47 5 * * 0"   # dimanche, 05:47 UTC (désactivé)
@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Archiver
         id: arch
+        env:
+          EXPORT_JETON: ${{ secrets.EXPORT_JETON }}   # secret à créer dans CE dépôt avant toute reprise (relevés lus par la fonction export_sauvegarde)
         run: |
           set +e
           python3 -I maj/archiver_communaute.py
