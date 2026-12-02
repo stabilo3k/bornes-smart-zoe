@@ -11,7 +11,7 @@ l'archive et jamais réarchivés (voir PRIVACY.md). Le fichier ne contient que d
 Depuis le 02/12/2026 la lecture anonyme de la table des relevés et de releves_saines est FERMÉE : les relevés sont lus par la fonction serveur
 export_sauvegarde(p_jeton), avec le jeton du secret de dépôt EXPORT_JETON (variable d'environnement du même nom ; jamais écrit dans un fichier ni affiché).
 Sans ce secret, l'archivage des relevés s'arrête avec un message clair (pastilles et fiches restent lues par l'API publique).
-Limite connue : la fonction ne renvoie pas encore les colonnes kw et motif (voir docs privés) ; les nouvelles lignes les omettent jusqu'à son extension.
+À VÉRIFIER avant toute reprise : que la fonction renvoie bien les colonnes kw et motif (non contrôlé le 02/12/2026 ; sans elles, les nouvelles lignes les omettraient).
 La clé ci-dessous est la clé PUBLIABLE de l'application (publique par conception ; accès limité par les règles de la base).
 """
 import datetime, json, os, re, sys, urllib.request
