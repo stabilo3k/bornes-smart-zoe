@@ -11,7 +11,7 @@ l'archive et jamais réarchivés (voir PRIVACY.md). Le fichier ne contient que d
 Depuis le 02/12/2026 la lecture anonyme de la table des relevés et de releves_saines est FERMÉE : les relevés sont lus par la fonction serveur
 export_sauvegarde(p_jeton), avec le jeton du secret de dépôt EXPORT_JETON (variable d'environnement du même nom ; jamais écrit dans un fichier ni affiché).
 Sans ce secret, l'archivage des relevés s'arrête avec un message clair (pastilles et fiches restent lues par l'API publique).
-BLOQUANT avant toute reprise (V, 02/12/2026) : la fonction ne renvoie PAS kw, motif ni remote (colonnes lues : car, client_id, current, lat, lon, result, station_id, station_name, ts) ; il faut d'abord l'étendre côté serveur (SQL avec go), sinon les nouvelles lignes archivées perdraient kw et motif.
+Corrigé le 02/12/2026 (SQL avec go de P.F.) : la fonction renvoie maintenant kw, motif et remote ; ce script ne garde que les colonnes publiques listées dans TABLES (jamais device).
 La clé ci-dessous est la clé PUBLIABLE de l'application (publique par conception ; accès limité par les règles de la base).
 """
 import datetime, json, os, re, sys, urllib.request
@@ -83,7 +83,8 @@ def fetch_export(table):
         d = json.load(r)
     if not isinstance(d, dict) or not isinstance(d.get(table), list):
         sys.exit(f"réponse inattendue de export_sauvegarde pour {table}")
-    return sorted(d[table], key=lambda r: str(r.get("client_id")))
+    cols = TABLES[table][0].split(",")
+    return sorted(({c: r.get(c) for c in cols if c in r} for r in d[table]), key=lambda r: str(r.get("client_id")))
 
 def fetch(table, cols):
     if table == "releves":
