@@ -1,6 +1,6 @@
 This app is intended only for drivers of a smart EQ fortwo (22 kW charger) and a Renault Zoé.
 
-These two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. This is not a general charging-point app: reports from other cars would skew the study. Five other models are offered because they are reported with the same problem: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. The on-board charger of these cars seems to require a neutral conductor, which is missing on the 3×230 V grids still common in Brussels and around.
+According to drivers, these two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. This is not a general charging-point app: reports from other cars would skew the study. Five other models are offered because they are reported with the same problem: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. Working hypothesis (cause not proven): the on-board charger of these cars may require a neutral conductor, which is missing on part of the 3×230 V grids still found in Brussels and around (37 % of the wiring in 2019 according to the Brussels regulator).
 
 Bornes Smart and Zoé helps you find where it charges and where it does not.
 
@@ -16,4 +16,4 @@ No ads, no tracking, no Google services. Map data © OpenStreetMap contributors,
 
 Important: the app shows user reports, not a guarantee. It does not replace advice from an electrician or the car maker. Never modify your electrical installation without a qualified professional. Independent app, not affiliated with Renault, Nissan, Mercedes-Benz or smart.
 
-Privacy: no personal data; details in PRIVACY.md in the GitHub repository (github.com/stabilo3k/bornes-smart-zoe).
+Privacy: no name, plate or account; random identifier (pseudonym); details in PRIVACY.md in the GitHub repository (github.com/stabilo3k/bornes-smart-zoe).

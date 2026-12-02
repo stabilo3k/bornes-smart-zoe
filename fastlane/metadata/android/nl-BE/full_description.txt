@@ -1,6 +1,6 @@
 Deze app is uitsluitend bestemd voor bestuurders van een smart EQ fortwo (22 kW-lader) en een Renault Zoé.
 
-Deze twee elektrische wagens weigeren te laden aan bepaalde openbare laadpalen in België, terwijl andere wagens er zonder problemen laden. Dit is geen algemene laadpalen-app: meldingen van andere wagens zouden de studie vertekenen. Vijf andere modellen worden aangeboden omdat ze hetzelfde probleem melden: smart EQ forfour, Twingo Electric en, volgens niet-bevestigde bronnen, Renault Kangoo E-Tech, Nissan Townstar EV en Mercedes eCitan. De boordlader van deze wagens lijkt een nulleider nodig te hebben, die ontbreekt op de 3×230 V-netten die in Brussel en omgeving nog vaak voorkomen.
+Volgens bestuurders weigeren deze twee elektrische wagens te laden aan bepaalde openbare laadpalen in België, terwijl andere wagens er zonder problemen laden. Dit is geen algemene laadpalen-app: meldingen van andere wagens zouden de studie vertekenen. Vijf andere modellen worden aangeboden omdat ze hetzelfde probleem melden: smart EQ forfour, Twingo Electric en, volgens niet-bevestigde bronnen, Renault Kangoo E-Tech, Nissan Townstar EV en Mercedes eCitan. Werkhypothese (oorzaak niet bewezen): de boordlader van deze wagens zou een nulleider nodig hebben, die ontbreekt op een deel van de 3×230 V-netten die in Brussel en omgeving nog voorkomen (37 % van de bekabeling in 2019 volgens de Brusselse regulator).
 
 Bornes Smart et Zoé helpt je te vinden waar het wel en waar het niet laadt.
 
@@ -16,4 +16,4 @@ Geen advertenties, geen tracking, geen Google-diensten. Kaartgegevens © OpenStr
 
 Belangrijk: de app toont meldingen van gebruikers, geen garantie. Ze vervangt het advies van een elektricien of van de constructeur niet. Wijzig nooit je elektrische installatie zonder gekwalificeerde vakman. Onafhankelijke app, niet verbonden met Renault, Nissan, Mercedes-Benz of smart.
 
-Privacy: geen persoonsgegevens; details in PRIVACY.md in de GitHub-repository (github.com/stabilo3k/bornes-smart-zoe).
+Privacy: geen naam, nummerplaat of account; willekeurige ID (pseudoniem); details in PRIVACY.md in de GitHub-repository (github.com/stabilo3k/bornes-smart-zoe).
