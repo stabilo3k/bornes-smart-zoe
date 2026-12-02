@@ -77,7 +77,7 @@ class AppTest {
         val ids = (0 until sj.length()).map { sj.getJSONObject(it).getString("id") }.toSet() +
             (0 until osm.length()).map { "osm-node-" + osm.getJSONObject(it).getLong("id") }.toSet()
         val rj = JSONArray(File("src/main/assets/releves.json").readText())
-        assertEquals(13, rj.length())
+        assertEquals(12, rj.length())
         assertFalse("aucun releve embarque ne porte otherCar", File("src/main/assets/releves.json").readText().contains("otherCar"))
         for (i in 0 until rj.length()) {
             val o = rj.getJSONObject(i)

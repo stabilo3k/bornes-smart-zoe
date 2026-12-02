@@ -603,7 +603,7 @@ fun App() {
             val ex = prefs.getStringSet("essai_ids", emptySet()) ?: emptySet()
             val local = (seedStations + userStations).associateBy { it.id }
             val res = withContext(Dispatchers.IO) { Sync.sync(ctx, userReleves.filter { it.id !in ex }, local + osmStations.associateBy { it.id }) } .also { syncStatus = Sync.status } ?: run { syncStatus = Sync.status; return@launch }
-            val parsed = runCatching { Sync.fromRows(res.first, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), local.keys) }.getOrNull() ?: return@launch
+            val parsed = runCatching { Sync.fromRows(res.first, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), local.keys, Sync.ownCounts(userReleves, Sync.loadSynced(ctx))) }.getOrNull() ?: return@launch
             commuStations = parsed.first
             commuReleves = parsed.second
             Store.saveCommunity(ctx, res.first)
@@ -731,7 +731,7 @@ fun App() {
     LaunchedEffect(Unit) {
         // Copie locale des relevés partagés : la carte reste complète hors ligne.
         Store.loadCommunity(ctx)?.let { txt ->
-            runCatching { Sync.fromRows(txt, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), (seedStations + userStations).map { it.id }.toSet()) }.getOrNull()?.let { commuStations = it.first; commuReleves = it.second }
+            runCatching { Sync.fromRows(txt, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), (seedStations + userStations).map { it.id }.toSet(), Sync.ownCounts(userReleves, Sync.loadSynced(ctx))) }.getOrNull()?.let { commuStations = it.first; commuReleves = it.second }
         }
         runSync()
     }
@@ -1145,7 +1145,7 @@ fun StationCard(s: Station, releves: List<Releve>, myCar: String, etatLines: Lis
                 mine.sortedByDescending { it.ts }.forEach {
                     val r = if (it.result == Result.OK) "✓ ça charge" else if (it.result == Result.REFUS) "✕ ne charge pas" else "limité"
                     val c = canonicalCar(it.car) ?: DEFAULT_CAR
-                    Text("• ${it.ts} : $r" + (if (c != myCar) " ($c)" else "") + (if (it.remote) " · à distance" else "") + (motifLabel(it.motif)?.let { m -> " · $m" } ?: "") + (if (it.kw != null) " · ${String.format(java.util.Locale.FRANCE, "%.1f", it.kw)} kW" else ""), fontSize = 13.sp)
+                    Text("• ${if (it.ts.length == 7) it.ts.substring(5, 7) + "/" + it.ts.substring(0, 4) else it.ts} : $r" + (if (c != myCar) " ($c)" else "") + (if (it.remote) " · à distance" else "") + (motifLabel(it.motif)?.let { m -> " · $m" } ?: "") + (if (it.kw != null) " · ${String.format(java.util.Locale.FRANCE, "%.1f", it.kw)} kW" else ""), fontSize = 13.sp)
                 }
             }
         }

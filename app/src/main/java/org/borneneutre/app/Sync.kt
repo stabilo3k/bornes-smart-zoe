@@ -50,25 +50,67 @@ object Sync {
         return out
     }
 
-    /** Relevés et bornes reçus du serveur ; les relevés déjà connus localement (mêmes identifiants) sont ignorés. */
-    fun fromRows(json: String, knownReleveIds: Set<String>, knownStationIds: Set<String>): Pair<List<Station>, List<Releve>> {
+    /** 1.3.12 : clé d'un GROUPE de la vue serveur releves_agreges (borne, modèle, résultat, motif, « à distance », « chargeur < 11 kW » : toujours faux pour les relevés de la 1.3.x). */
+    internal fun groupKey(sid: String, car: String, res: String, motif: String, remote: Boolean, hors: Boolean): String =
+        listOf(sid, car, res, motif.takeUnless { it == "null" } ?: "", remote.toString(), hors.toString()).joinToString("|")
+
+    /** 1.3.12 : combien de relevés PROPRES (déjà envoyés) la vue agrégée contient par groupe, pour ne pas les compter deux fois. Comme la vue, un seul relevé par borne, modèle et jour (le dernier saisi). */
+    fun ownCounts(own: List<Releve>, synced: Set<String>): Map<String, Int> {
+        val last = LinkedHashMap<String, Releve>()
+        for (r in own) {
+            if (r.id !in synced || r.seed) continue
+            val car = canonicalCar(r.car) ?: continue
+            last[r.stationId + "\u0000" + car + "\u0000" + r.ts] = r
+        }
+        val m = HashMap<String, Int>()
+        for (r in last.values) { val k = groupKey(r.stationId, canonicalCar(r.car) ?: continue, r.result.name, r.motif, r.remote, false); m[k] = (m[k] ?: 0) + 1 }
+        return m
+    }
+
+    /** Relevés et bornes reçus du serveur ; les relevés déjà connus localement (mêmes identifiants) sont ignorés.
+     *  1.3.12 : accepte aussi les lignes AGRÉGÉES de la vue releves_agreges (sans client_id, avec « n » et « dernier » = mois) : chacune devient n relevés de synthèse, datés du mois,
+     *  moins ceux de l'utilisateur (propres) déjà contenus dans le groupe. */
+    fun fromRows(json: String, knownReleveIds: Set<String>, knownStationIds: Set<String>, propres: Map<String, Int> = emptyMap()): Pair<List<Station>, List<Releve>> {
         val a = JSONArray(json)
         val st = LinkedHashMap<String, Station>()
         val rl = ArrayList<Releve>()
         for (i in 0 until a.length()) {
             val o = a.getJSONObject(i)
             val car = canonicalCar(o.optString("car", "")) ?: continue
-            val cid = o.getString("client_id")
-            if (cid in knownReleveIds) continue
+            val agg = !o.has("client_id") && o.has("n")
             val sid = o.getString("station_id")
-            if (sid !in knownStationIds && sid !in st)
-                st[sid] = Station(sid, o.optString("station_name", "Borne"), "", o.getDouble("lat"), o.getDouble("lon"), o.optString("current", "?"), "", "commu")
             val res = runCatching { Result.valueOf(o.getString("result")) }.getOrNull() ?: continue // résultat inconnu : ligne ignorée
-            rl.add(Releve(cid, sid, o.optString("ts", ""), res, "", false, car, o.optBoolean("remote", false),
-                if (o.has("kw") && !o.isNull("kw")) o.optDouble("kw").takeIf { !it.isNaN() } else null,
-                o.optString("motif", "").takeIf { c -> motifLabel(c) != null } ?: ""))
+            val motifBrut = o.optString("motif", "").takeUnless { it == "null" } ?: ""
+            val remote = o.optBoolean("remote", false)
+            val reps = if (agg) maxOf(0, o.optInt("n", 0).coerceAtMost(300) - (propres[groupKey(sid, car, res.name, motifBrut, remote, o.optBoolean("hors_hyp", false))] ?: 0)) else 1
+            for (rep in 0 until reps) {
+                val cid = if (agg) "agr|$sid|$car|${res.name}|$motifBrut|$remote|${o.optBoolean("hors_hyp", false)}|$rep" else o.getString("client_id")
+                if (cid in knownReleveIds) continue
+                if (sid !in knownStationIds && sid !in st)
+                    st[sid] = Station(sid, o.optString("station_name", "Borne"), "", o.getDouble("lat"), o.getDouble("lon"), o.optString("current", "?"), "", "commu")
+                val kwBrut = if (agg) (if (rep == 0) o.opt("kw_max") else null) else o.opt("kw")
+                rl.add(Releve(cid, sid, if (agg) o.optString("dernier", "") else o.optString("ts", ""), res, "", false, car, remote,
+                    if (kwBrut != null && kwBrut != JSONObject.NULL) (kwBrut as? Number)?.toDouble()?.takeIf { !it.isNaN() } else null,
+                    motifBrut.takeIf { c -> motifLabel(c) != null } ?: ""))
+            }
         }
         return Pair(st.values.toList(), rl)
+    }
+
+    /** 1.3.12 : lit la vue releves_agreges par pages de 1 000. null si la vue n'existe pas (le repli est alors la lecture de la table) ; lève une exception si le réseau échoue. */
+    private fun fetchAgreges(): String? {
+        val all = JSONArray()
+        var offset = 0
+        while (offset < 20000) {
+            val r = call("releves_agreges?select=station_id,station_name,lat,lon,current,car,result,motif,remote,hors_hyp,n,kw_max,dernier&order=station_id.asc,car.asc,result.asc,motif.asc,remote.asc,hors_hyp.asc&limit=1000&offset=$offset", "GET", null)
+            if (r.body == null) { DiagLog.add("lecture relevés agrégés : HTTP ${r.code}, repli sur la table"); return null }
+            val page = JSONArray(r.body)
+            for (k in 0 until page.length()) all.put(page.get(k))
+            if (page.length() < 1000) break
+            offset += 1000
+        }
+        DiagLog.add("lecture relevés agrégés : ${all.length()} groupes")
+        return all.toString()
     }
 
     private class Resp(val code: Int, val body: String?, val err: String? = null)
@@ -164,6 +206,8 @@ object Sync {
             priv > 0 -> "$priv relevé(s) sur borne privée : non envoyés"
             else -> "envoi : rien à envoyer"
         }
+        // 1.3.12 : vue agrégée releves_agreges d'abord (mois seulement, aucun identifiant ni jour) ; absente : lecture de la table comme en 1.3.11.
+        fetchAgreges()?.let { return Pair(it, newSent) }
         val all = JSONArray()
         var offset = 0
         // Colonnes facultatives (remote, kw) : elles n'existent qu'après la mise à jour SQL ; repli sur moins de colonnes si le serveur répond 400.

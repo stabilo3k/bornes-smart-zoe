@@ -16,14 +16,6 @@
   "car": "Smart EQ fortwo"
  },
  {
-  "id": "seed-ra32-wemmel",
-  "stationId": "ra32-wemmel",
-  "ts": "2026-10-29",
-  "result": "OK",
-  "note": "Date d'essai non renseignée (saisie le 29/10/2026)",
-  "car": "Smart EQ fortwo"
- },
- {
   "id": "seed-ra9-wemmel",
   "stationId": "ra9-wemmel",
   "ts": "2026-10-29",

@@ -1,0 +1,1 @@
+Version 1.3.12 (correction de confidentialité). La carte lit désormais les relevés des autres conducteurs sous forme agrégée par borne : nombre de relevés et mois du dernier, sans jour, sans heure et sans identifiant. Aucune autre modification.

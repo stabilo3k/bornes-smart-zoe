@@ -1,0 +1,1 @@
+Versie 1.3.12 (privacycorrectie). De kaart leest de meldingen van andere bestuurders nu geaggregeerd per laadpunt: aantal meldingen en maand van de laatste, zonder dag, zonder uur en zonder ID. Geen andere wijzigingen.

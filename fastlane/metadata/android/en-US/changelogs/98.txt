@@ -1,0 +1,1 @@
+Version 1.3.12 (privacy fix). The map now reads other drivers' reports in aggregated form per charge point: number of reports and month of the latest one, with no day, no time and no identifier. No other change.
