@@ -1,10 +1,10 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "sources": {
   "osm": {
    "statut": "ok",
-   "n": 6282,
-   "avant": 6087
+   "n": 6090,
+   "avant": 6282
   },
   "bxl": {
    "statut": "ok",
