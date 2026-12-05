@@ -54,7 +54,10 @@ def main(src, out, qual, attendu=None):
          "mention": "Bron: Departement Mobiliteit en Openbare Werken", "date": datetime.date.today().isoformat(),
          "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri, 13 = les deux), pas une mesure ; s = 1 si au moins un point semi-public ; une entrée = une position ; n = nombre de lignes AC (EVSE AC) ; kw = puissance MAXIMALE de la position (pas la somme) ; op = « A; B » si plusieurs exploitants",
          "sites": sites}
-    with gzip.open(out, "wt", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    # R35 : en-tête gzip SANS horodatage (mtime=0) : deux exécutions sur les mêmes données donnent le même fichier (empreinte stable)
+    import io
+    with open(out, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz, io.TextIOWrapper(gz, encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     m["positions_ac"] = len(sites)
     Q.ecrire(qual, m, prev)
     print(len(sites), "sites ->", out)
