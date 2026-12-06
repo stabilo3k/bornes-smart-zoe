@@ -8,6 +8,54 @@ Source : Departement Mobiliteit en Openbare Werken (Modellicentie voor gratis he
 import json, sys, os, glob, gzip, collections, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import qualite_listes as Q
+BASE = "1970-01-01"
+JOURS = 105   # comme publier.py : l'application affiche 90 jours, marge de 15 jours
+
+def dater(sites, out, aujourdhui=None):
+    """Essai186 : la couche flamande n'a AUCUNE date de mise en service (vérifié le 06/12/2026 : pas de champ date).
+    Registre de première vue par position (data/vues-flandre.json, clé « lat,lon » à 5 décimales) ; une position neuve à moins de 25 m d'une
+    position déjà vue hérite de sa date (pas de fausse nouveauté par décalage de coordonnées). Date = jour de la copie (précision : un mois).
+    Première exécution sans registre : on part de l'ancienne copie si elle existe (ses positions = BASE), sinon tout est BASE.
+    Le champ « d » n'est écrit que pour les entrées de moins de 105 jours."""
+    import math
+    aujourdhui = aujourdhui or datetime.date.today()
+    reg_p = os.path.join(os.path.dirname(out) or ".", "vues-flandre.json")
+    reg = {}
+    try: reg = json.load(open(reg_p, encoding="utf-8")).get("v", {})
+    except Exception: pass
+    premiere = not reg
+    if premiere:
+        try:
+            with gzip.open(out, "rt", encoding="utf-8") as f:
+                for e in json.load(f)["sites"]: reg["%.5f,%.5f" % (e["lat"], e["lon"])] = BASE
+            premiere = False   # ancienne copie lue : les positions neuves d'aujourd'hui sont de vraies nouveautés
+        except Exception: pass
+    def cell(la, lo): return (int(la / 0.0003), int(lo / 0.0003))
+    grille = {}
+    for k, dt in reg.items():
+        la, lo = map(float, k.split(","))
+        grille.setdefault(cell(la, lo), []).append((dt, la, lo))
+    k0 = 111000.0
+    nouveaux = 0
+    limite = (aujourdhui - datetime.timedelta(days=JOURS)).isoformat()
+    for e in sites:
+        k = "%.5f,%.5f" % (e["lat"], e["lon"])
+        if k not in reg:
+            if premiere: reg[k] = BASE
+            else:
+                date = None
+                cy, cx = cell(e["lat"], e["lon"])
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        for dt, la2, lo2 in grille.get((cy + dy, cx + dx), ()):
+                            if math.hypot((e["lat"] - la2) * k0, (e["lon"] - lo2) * k0 * math.cos(math.radians(e["lat"]))) <= 25.0 and (date is None or dt < date): date = dt
+                reg[k] = date or aujourdhui.isoformat()
+                if not date: nouveaux += 1
+        if reg[k] >= limite: e["d"] = reg[k]
+    json.dump({"version": 1, "note": "première vue par position (copie flamande) ; 1970-01-01 = déjà là au départ", "v": dict(sorted(reg.items()))},
+              open(reg_p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return nouveaux
+
 def lire(p):
     if os.path.isdir(p):
         R = []
@@ -50,6 +98,8 @@ def main(src, out, qual, attendu=None):
         m["alertes"] = ["variation positions AC > 10 %"]
         Q.ecrire(qual, m, prev)  # même comportement que l'alerte « lignes » : rapport écrit, référence inchangée
         print("ALERTE variation > 10 %"); sys.exit(1)
+    nouveaux = dater(sites, out)
+    print(nouveaux, "position(s) neuve(s) datée(s) d'aujourd'hui")
     d = {"source": "Departement Mobiliteit en Openbare Werken, Vlaanderen — Modellicentie voor gratis hergebruik",
          "mention": "Bron: Departement Mobiliteit en Openbare Werken", "date": datetime.date.today().isoformat(),
          "note": "AC seulement ; c = courant déclaré par l'exploitant (1 = mono, 3 = tri, 13 = les deux), pas une mesure ; s = 1 si au moins un point semi-public ; une entrée = une position ; n = nombre de lignes AC (EVSE AC) ; kw = puissance MAXIMALE de la position (pas la somme) ; op = « A; B » si plusieurs exploitants",

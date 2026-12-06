@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "maj-donnees"
           git config user.email "actions@users.noreply.github.com"
-          git add data/flandre-ac.json.gz data/qualite-listes.json
+          git add data/flandre-ac.json.gz data/qualite-listes.json data/vues-flandre.json
           git diff --cached --quiet && exit 0
           git commit -m "Mise à jour mensuelle de la liste flamande"
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done; exit 1
