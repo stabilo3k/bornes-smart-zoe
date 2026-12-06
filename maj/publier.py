@@ -3,7 +3,7 @@
 Pour chaque source :
   1) garde-fou relatif : si le nombre d'éléments tombe de plus de 10 % ou monte de plus de 25 % par rapport au fichier précédent, l'ANCIEN fichier est rétabli ;
   2) registre de première vue data/vues.json (par identifiant ; une borne neuve à moins de 25 m d'une borne déjà vue de la même source hérite de sa date : pas de « nouveauté » due à un simple changement d'identifiant) ;
-  3) champ « d » (date d'entrée dans NOTRE liste, AAAA-MM-JJ) écrit au niveau de l'élément, jamais dans les étiquettes, pour les entrées de moins de 60 jours (l'application affiche 45 jours) ;
+  3) champ « d » (date d'entrée dans NOTRE liste, AAAA-MM-JJ) écrit au niveau de l'élément, jamais dans les étiquettes, pour les entrées de moins de 105 jours (l'application affiche 90 jours : marge de 15 jours) ;
   4) data/meta.json : empreinte sha256 et nombre d'éléments de chaque fichier ; data/etat.json : état de chaque source.
 Première exécution (registre vide) : toutes les bornes reçoivent une date ancienne (1970-01-01) : aucune n'est annoncée comme « ajoutée ».
 Sortie : code 1 si un garde-fou a rétabli un fichier (la publication des autres fichiers continue). Usage : publier.py dossier_des_copies_précédentes"""
@@ -11,7 +11,7 @@ import datetime, hashlib, json, math, os, shutil, sys
 
 DATA = "data"
 BASE = "1970-01-01"
-JOURS = 90
+JOURS = 105
 SOURCES = {
     "osm": ("bornes-be-osm.json", "elements"),
     "bxl": ("bornes-bruxelles.json", "stations"),
