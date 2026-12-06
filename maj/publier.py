@@ -11,7 +11,7 @@ import datetime, hashlib, json, math, os, shutil, sys
 
 DATA = "data"
 BASE = "1970-01-01"
-JOURS = 60
+JOURS = 90
 SOURCES = {
     "osm": ("bornes-be-osm.json", "elements"),
     "bxl": ("bornes-bruxelles.json", "stations"),
