@@ -1,13 +1,13 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "osm": "bornes-be-osm.json",
  "bxl": "bornes-bruxelles.json",
  "note": "Listes de bornes (OpenStreetMap ODbL ; Bruxelles Mobilité CC BY). Voir DATA-LICENCE.md.",
  "wal": "bornes-wallonie.json",
  "files": {
   "bornes-be-osm.json": {
-   "sha256": "a8179ffc35e0304df378a7cf23294fe5b23f42367838e4f3819d69e22b2bd52a",
-   "n": 6130
+   "sha256": "fdd8539b30a6ea9922c3aff929285be823386f9df42e8c245a56393e872375e5",
+   "n": 6319
   },
   "bornes-bruxelles.json": {
    "sha256": "d5f0481b243e20bdc25159046c9e422978136857acbbe35b5eee9a201dcd2c73",
