@@ -1,0 +1,1 @@
+Version 1.3.13 (correction de confidentialité). Les textes de l'application et de la FAQ disent désormais « sans nom ni plaque, identifiant aléatoire (pseudonyme) » au lieu de « anonyme ». Nouveau réglage « Afficher aussi les bornes du registre flamand », désactivé par défaut : l'appel au serveur flamand n'a lieu qu'après activation. Aucune autre modification.

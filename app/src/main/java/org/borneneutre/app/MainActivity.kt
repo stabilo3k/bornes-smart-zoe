@@ -513,7 +513,7 @@ fun App() {
         lastScreen = Triple(lat, lon, radius); screenError = null; Overpass.lastError = ""
         scope.launch {
             // Flandre et OpenStreetMap partent ensemble (au lieu de l'un après l'autre)
-            val flJob = async { withTimeoutOrNull(25_000) { withContext(Dispatchers.IO) { Flanders.fetch(lat, lon, maxOf(radius, 2500)) } } }
+            val flJob = async { if (!Flanders.isOn(ctx)) null else withTimeoutOrNull(25_000) { withContext(Dispatchers.IO) { Flanders.fetch(lat, lon, maxOf(radius, 2500)) } } }
             val osmJob = async { withTimeoutOrNull(15_000) { withContext(Dispatchers.IO) { Overpass.fetch(lat, lon, radius) } } }
             val fl = flJob.await()
             if (fl != null && fl.isNotEmpty()) { flStations = (flStations + fl).distinctBy { it.id }; withContext(Dispatchers.IO) { runCatching { java.io.File(ctx.filesDir, "flandre-cache.json").writeTextAtomic(Flanders.toJson(flStations)) } } }
@@ -577,6 +577,7 @@ fun App() {
         prefs.all.keys.filter { it.startsWith("fl_") && System.currentTimeMillis() - prefs.getLong(it, 0L) > 7L * 24 * 3600 * 1000 }.forEach { prefs.edit().remove(it).apply() }
         val key = "fl_%.2f_%.2f".format(java.util.Locale.US, gLat, gLon)
         if (System.currentTimeMillis() - prefs.getLong(key, 0L) < 24L * 3600 * 1000) return@LaunchedEffect
+        if (!Flanders.isOn(ctx)) return@LaunchedEffect
         val fl = withContext(Dispatchers.IO) { Flanders.fetch(gLat, gLon, 4500) }
         if (fl != null) {
             prefs.edit().putLong(key, System.currentTimeMillis()).apply()
@@ -1323,11 +1324,16 @@ fun AboutDialog(onDismiss: () -> Unit, demo: Boolean = false, onDemo: (Boolean) 
                         Text("  Vérifier au lancement", fontSize = 13.sp)
                     }
                 }
+                var flOn by remember { mutableStateOf(Flanders.isOn(ctx)) }
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = flOn, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = { flOn = it; Flanders.setOn(ctx, it) }), verticalAlignment = Alignment.CenterVertically) {
+                    Switch(checked = flOn, onCheckedChange = null)
+                    Text("  Afficher aussi les bornes du registre flamand (envoie une zone d'environ 4 km à un serveur de la Région flamande)", fontSize = 13.sp)
+                }
                 androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 4.dp))
                 SectionHead("Avant d'utiliser", top = 8)
                 Text("Cette application rassemble des relevés d'utilisateurs. Elle ne donne aucune garantie : une borne qui a chargé une fois peut refuser ensuite, et inversement. Elle ne remplace pas l'avis d'un électricien ni celui du constructeur. Ne modifiez jamais votre installation électrique sans un professionnel qualifié.", fontSize = 13.sp)
                 SectionHead("Vos données", top = 8)
-                Text("Vos relevés (borne, résultat, date, modèle de voiture) sont partagés anonymement : ni nom, ni plaque, ni trajet. Voir la FAQ « Que deviennent mes relevés ? ».", fontSize = 13.sp)
+                Text("Vos relevés (borne, résultat, date, modèle de voiture) sont partagés sans nom ni plaque, identifiant aléatoire (pseudonyme) : ni trajet. Voir la FAQ « Que deviennent mes relevés ? ».", fontSize = 13.sp)
                 Text("Sauvegarde : « Exporter » crée un fichier avec vos relevés et les bornes que vous avez ajoutées (ni nom, ni plaque, ni trajet). « Importer » le relit sur ce téléphone ou un autre, sans doublon. Utile avant de désinstaller l'application ou de changer de téléphone.", fontSize = 13.sp)
                 Row {
                     TextButton(onClick = { exportLauncher.launch("releves-bornes-smart-zoe-" + java.time.LocalDate.now() + ".json") }) { Text("Exporter mes relevés") }

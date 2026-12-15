@@ -273,7 +273,7 @@ fun FicheDialog(s: Station, current: Fiche?, osmPoints: Int?, onDismiss: () -> U
                 Text("Sticker vu sur la borne : utilisez le bouton « Sticker sur la borne » de la fiche.", fontSize = 12.sp, color = Color(0xFF4B5563))
                 androidx.compose.material3.OutlinedTextField(value = contact, onValueChange = { contact = it.take(20) }, label = { Text("Téléphone d'assistance (écrit sur la borne)") }, singleLine = true,
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Phone))
-                Text("Le numéro d'assistance figure sur la borne ou son autocollant : il servira à prévenir l'exploitant d'une panne. Laissez vide ce que vous ne savez pas. Ces informations sont partagées anonymement et ne changent pas le verdict de compatibilité.", fontSize = 12.sp, color = Color(0xFF4B5563))
+                Text("Le numéro d'assistance figure sur la borne ou son autocollant : il servira à prévenir l'exploitant d'une panne. Laissez vide ce que vous ne savez pas. Ces informations sont partagées sans nom ni plaque, identifiant aléatoire (pseudonyme) et ne changent pas le verdict de compatibilité.", fontSize = 12.sp, color = Color(0xFF4B5563))
             }
         },
         confirmButton = {
@@ -322,7 +322,7 @@ fun PastilleDialog(s: Station, onDismiss: () -> Unit, onFaq: () -> Unit = {}, on
                 Text("Avez-vous branché une voiture sur cette borne ?", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
                 ChoiceRow(tested == false, "Non : simple constat visuel de l'autocollant", 13) { tested = false }
                 ChoiceRow(tested == true, "Oui, j'ai branché une voiture (enregistrez aussi « Ça charge » ou « Ne charge pas » pour le résultat)", 13) { tested = true }
-                Text("Un constat visuel ne prouve pas que la borne est compatible : il est partagé anonymement, séparé des relevés, et ne change pas le verdict. Aucune position n'est envoyée.", fontSize = 12.sp, color = Color(0xFF4B5563), modifier = Modifier.padding(top = 4.dp))
+                Text("Un constat visuel ne prouve pas que la borne est compatible : il est partagé sans nom ni plaque, identifiant aléatoire (pseudonyme), séparé des relevés, et ne change pas le verdict. Aucune position n'est envoyée.", fontSize = 12.sp, color = Color(0xFF4B5563), modifier = Modifier.padding(top = 4.dp))
             }
         },
         confirmButton = { TextButton(onClick = { onSave(code, tested == true) }, enabled = code.isNotBlank() && tested != null) { Text("Enregistrer") } },
@@ -461,7 +461,7 @@ fun IntroDialog(onDone: () -> Unit) {
     val texts = listOf(
         "Certaines bornes belges refusent de charger les Smart EQ et les Renault Zoé. L'application rassemble les essais des conducteurs (« ça charge » / « ne charge pas ») pour montrer sur une carte où ça a déjà marché. Les anneaux violet et gris sont des hypothèses, pas des mesures.",
         "Sur place, après un vrai essai, touchez « Ça charge » ou « Ne charge pas ». Vous pouvez aussi noter le sticker collé sur la borne, une panne, ou lire le QR. Le bouton « 🔋 Urgence » trouve les bornes proches quand la batterie est faible.",
-        "Les relevés sont anonymes : ni nom, ni plaque, ni trajet. Votre position n'est pas envoyée, sauf celle d'une borne publique que vous ajoutez vous-même. Les bornes privées ne sont jamais envoyées. Détail dans la FAQ. Le code est libre (GPL)."
+        "Les relevés sont partagés sans nom ni plaque, identifiant aléatoire (pseudonyme) ; aucun trajet n'est enregistré. Votre position n'est pas envoyée, sauf celle d'une borne publique que vous ajoutez vous-même. Les bornes privées ne sont jamais envoyées. Détail dans la FAQ. Le code est libre (GPL)."
     )
     AlertDialog(onDismissRequest = {}, title = { Text("${titles[page]} (${page + 1}/3)") },
         text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(texts[page], fontSize = 14.sp) } },

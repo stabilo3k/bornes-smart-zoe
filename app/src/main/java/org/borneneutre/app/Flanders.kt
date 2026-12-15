@@ -12,6 +12,10 @@ import java.net.URLEncoder
  * regroupés ici par emplacement. Ne couvre ni Bruxelles ni la Wallonie.
  */
 object Flanders {
+    // Interrupteur (1.3.13) : l'appel au géoserveur flamand n'a lieu qu'après activation par l'utilisateur ; désactivé par défaut.
+    fun isOn(ctx: android.content.Context) = ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).getBoolean("fl_on", false)
+    fun setOn(ctx: android.content.Context, on: Boolean) = ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).edit().putBoolean("fl_on", on).apply()
+
     private const val WFS = "https://geoserver.gis.cloud.mow.vlaanderen.be/geoserver/beleid/wfs"
     @Volatile var lastError: String = ""
 

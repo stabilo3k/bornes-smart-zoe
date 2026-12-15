@@ -1,0 +1,1 @@
+Version 1.3.13 (privacy fix). App and FAQ texts now say "no name, no plate, random identifier (pseudonym)" instead of "anonymous". New setting "Also show Flemish register charge points", off by default: the Flemish server is only contacted once you turn it on. No other change.
