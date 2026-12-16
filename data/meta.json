@@ -6,8 +6,8 @@
  "wal": "bornes-wallonie.json",
  "files": {
   "bornes-be-osm.json": {
-   "sha256": "504b09864edeec125b709945a35f99e20637a774e6aee8709722b5d07c5d1182",
-   "n": 6319
+   "sha256": "cc5821c5ea3d3c65ec2fcf3d1baa97b0b7edabc16988c3b6dafa57b0010c8a35",
+   "n": 6143
   },
   "bornes-bruxelles.json": {
    "sha256": "edf3a2f1bd4d9ed6ffad3981473298176a390056fa6ebca622ff3032ff43b9fb",
