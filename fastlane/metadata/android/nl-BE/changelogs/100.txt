@@ -1,0 +1,1 @@
+Versie 1.3.14 (correctie). De instelling "Toon ook laadpunten van het Vlaamse register" uit 1.3.13 kon de app doen crashen zodra ze was omgeschakeld en uw positie binnenkwam: opgelost, en uw keuze blijft behouden. Eén hulpzin herschreven. Geen andere wijzigingen.

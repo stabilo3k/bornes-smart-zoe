@@ -1,0 +1,1 @@
+Version 1.3.14 (correction). Le réglage « Afficher aussi les bornes du registre flamand » de la 1.3.13 pouvait faire planter l'application après avoir été activé ou désactivé, dès l'arrivée de la position : c'est corrigé, et votre choix est conservé. Phrase d'aide reformulée. Aucune autre modification.

@@ -574,7 +574,7 @@ fun App() {
         val p = myPos ?: return@LaunchedEffect
         // Grille de 0,04° (≈ 4 km) : le serveur flamand ne voit qu'une cellule, jamais le point exact ; les anciennes clés sont purgées après 7 jours.
         val gLat = Math.round(p.latitude / 0.04) * 0.04; val gLon = Math.round(p.longitude / 0.04) * 0.04
-        prefs.all.keys.filter { it.startsWith("fl_") && System.currentTimeMillis() - prefs.getLong(it, 0L) > 7L * 24 * 3600 * 1000 }.forEach { prefs.edit().remove(it).apply() }
+        Flanders.clesAPurger(prefs.all, System.currentTimeMillis()).forEach { prefs.edit().remove(it).apply() }
         val key = "fl_%.2f_%.2f".format(java.util.Locale.US, gLat, gLon)
         if (System.currentTimeMillis() - prefs.getLong(key, 0L) < 24L * 3600 * 1000) return@LaunchedEffect
         if (!Flanders.isOn(ctx)) return@LaunchedEffect
@@ -1333,7 +1333,7 @@ fun AboutDialog(onDismiss: () -> Unit, demo: Boolean = false, onDemo: (Boolean) 
                 SectionHead("Avant d'utiliser", top = 8)
                 Text("Cette application rassemble des relevés d'utilisateurs. Elle ne donne aucune garantie : une borne qui a chargé une fois peut refuser ensuite, et inversement. Elle ne remplace pas l'avis d'un électricien ni celui du constructeur. Ne modifiez jamais votre installation électrique sans un professionnel qualifié.", fontSize = 13.sp)
                 SectionHead("Vos données", top = 8)
-                Text("Vos relevés (borne, résultat, date, modèle de voiture) sont partagés sans nom ni plaque, identifiant aléatoire (pseudonyme) : ni trajet. Voir la FAQ « Que deviennent mes relevés ? ».", fontSize = 13.sp)
+                Text("Vos relevés (borne, résultat, date, modèle de voiture) sont partagés sans nom ni plaque, identifiant aléatoire (pseudonyme), sans trajet. Voir la FAQ « Que deviennent mes relevés ? ».", fontSize = 13.sp)
                 Text("Sauvegarde : « Exporter » crée un fichier avec vos relevés et les bornes que vous avez ajoutées (ni nom, ni plaque, ni trajet). « Importer » le relit sur ce téléphone ou un autre, sans doublon. Utile avant de désinstaller l'application ou de changer de téléphone.", fontSize = 13.sp)
                 Row {
                     TextButton(onClick = { exportLauncher.launch("releves-bornes-smart-zoe-" + java.time.LocalDate.now() + ".json") }) { Text("Exporter mes relevés") }

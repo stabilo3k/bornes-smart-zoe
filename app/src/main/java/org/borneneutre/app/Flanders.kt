@@ -12,9 +12,30 @@ import java.net.URLEncoder
  * regroupés ici par emplacement. Ne couvre ni Bruxelles ni la Wallonie.
  */
 object Flanders {
-    // Interrupteur (1.3.13) : l'appel au géoserveur flamand n'a lieu qu'après activation par l'utilisateur ; désactivé par défaut.
-    fun isOn(ctx: android.content.Context) = ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).getBoolean("fl_on", false)
-    fun setOn(ctx: android.content.Context, on: Boolean) = ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).edit().putBoolean("fl_on", on).apply()
+    // Interrupteur (1.3.13, corrigé 1.3.14) : l'appel au géoserveur flamand n'a lieu qu'après activation par l'utilisateur ; désactivé par défaut.
+    // 1.3.14 : la clé de l'interrupteur ne commence PAS par « fl_ » (préfixe des clés de cache purgées en Long) : en 1.3.13 « fl_on » (Boolean) était relue par getLong et plantait l'application.
+    const val CLE_ACTIF = "flamand_actif"
+    private const val ANCIENNE_CLE = "fl_on"
+    private fun prefs(ctx: android.content.Context) = ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE)
+
+    /** Valeur booléenne de l'ancienne clé de la 1.3.13, ou null si absente ou d'un autre type. */
+    fun ancienneValeur(all: Map<String, *>): Boolean? = all[ANCIENNE_CLE] as? Boolean
+
+    /** Clés de cache « fl_… » (valeur Long = date de relevé) vieilles de plus de 7 jours ; toute clé « fl_ » d'un autre type est ignorée (jamais de lecture typée dangereuse). */
+    fun clesAPurger(all: Map<String, *>, nowMs: Long): List<String> =
+        all.entries.filter { (k, v) -> k.startsWith("fl_") && v is Long && nowMs - v > 7L * 24 * 3600 * 1000 }.map { it.key }
+
+    fun isOn(ctx: android.content.Context): Boolean {
+        val p = prefs(ctx)
+        val ancienne = p.all[ANCIENNE_CLE]
+        if (ancienne != null) {
+            val e = p.edit().remove(ANCIENNE_CLE)
+            if (!p.contains(CLE_ACTIF) && ancienne is Boolean) e.putBoolean(CLE_ACTIF, ancienne)
+            e.apply()
+        }
+        return p.getBoolean(CLE_ACTIF, false)
+    }
+    fun setOn(ctx: android.content.Context, on: Boolean) = prefs(ctx).edit().putBoolean(CLE_ACTIF, on).remove(ANCIENNE_CLE).apply()
 
     private const val WFS = "https://geoserver.gis.cloud.mow.vlaanderen.be/geoserver/beleid/wfs"
     @Volatile var lastError: String = ""
