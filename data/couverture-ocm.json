@@ -1,8 +1,8 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "source": "Open Charge Map (licences ouvertes, opendata=true), https://openchargemap.org",
  "ocm_belgique": 1303,
- "osm_elements": 6319,
+ "osm_elements": 6148,
  "ocm_absents_de_osm_a_60_m": 848,
  "part_couverte": 0.349,
  "ids_ocm_absents": [
