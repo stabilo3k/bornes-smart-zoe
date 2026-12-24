@@ -89,6 +89,7 @@ def main():
             else: e.pop("d", None)
         ecrit(chemin, d)
     ecrit(vues_p, vues)
+    ancien_nap = (meta.get("files") or {}).get("nap-evse-be.tsv.gz") or {}  # la date de la liste NAP ne se lit pas dans le fichier : gardée d'un passage à l'autre
     meta["files"] = {}
     for src, (nom, cle) in SOURCES.items():
         chemin = os.path.join(DATA, nom)
@@ -108,6 +109,20 @@ def main():
             meta.pop("fla", None); print("Flandre ignorée dans meta.json :", e)
     else:
         meta.pop("fla", None)
+    # Liste NAP (extrait d'Eco-Movement, écrite par tools/publier_nap.py du dépôt privé) : sans ce bloc, la remise à zéro de meta["files"] efface son empreinte chaque jour
+    nap = os.path.join(DATA, "nap-evse-be.tsv.gz")
+    if os.path.exists(nap):
+        import gzip
+        b = open(nap, "rb").read()
+        try:
+            lignes = [l for l in gzip.decompress(b).decode("utf-8").split("\n") if l.strip()]
+            if not ancien_nap.get("date"): raise ValueError("date absente de meta.json, relancer publier_nap.py")
+            meta["nap"] = "nap-evse-be.tsv.gz"
+            meta["files"]["nap-evse-be.tsv.gz"] = {"sha256": hashlib.sha256(b).hexdigest(), "n": len(lignes) - 1, "date": ancien_nap["date"]}
+        except Exception as e:
+            meta.pop("nap", None); print("Liste NAP ignorée dans meta.json :", e)
+    else:
+        meta.pop("nap", None)
     json.dump(meta, open(meta_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(etat, open(os.path.join(DATA, "etat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(etat, ensure_ascii=False))
