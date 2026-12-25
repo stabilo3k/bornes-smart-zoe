@@ -254,8 +254,8 @@
   {
     "id": "filtre-puissance",
     "q": "Le filtre de puissance du site de TotalEnergies aide-t-il à trouver une borne triphasée ?",
-    "a": "D'après TotalEnergies, oui, un peu : leur équipe indique que seules les bornes de 0 à 7 kW sont en monophasé 230 V. Dans l'application et sur le site de TotalEnergies / charge.brussels, choisir « à partir de 11 kW » écarte donc ces bornes monophasées.\n\nCe que cela ne dit pas : triphasé ne veut pas dire que le neutre est présent. Une borne de 11 ou 22 kW peut être alimentée en 3×230 V sans neutre, et c'est précisément le cas qui pose problème à la Smart EQ et à la Zoé. Le filtre réduit la liste, il ne garantit rien : le sticker collé sur la borne (vert = 3×400 V + N) et votre propre essai restent les seuls repères sérieux.\n\nOrigine : réponse écrite du support de TotalEnergies (EV Charge Team) à une question posée par l'auteur de l'application, le 20/11/2026. C'est l'affirmation de l'exploitant, non vérifiée par l'application.",
-    "src": "TotalEnergies, réponse écrite du support EV Charge Team (ticket du 20/11/2026), affirmation de l'exploitant non vérifiée",
+    "a": "Oui, un peu. Sur le réseau public bruxellois, les bornes monophasées sont annoncées à 7,4 kW ou moins : choisir « à partir de 11 kW » les écarte.\n\nCe que cela ne dit pas : triphasé ne veut pas dire que le neutre est présent. Une borne de 11 ou 22 kW peut être alimentée en 3×230 V sans neutre, et c'est notre hypothèse pour les refus, non confirmée. Le filtre réduit la liste, il ne garantit rien : le sticker collé sur la borne (vert = 3×400 V + N) et votre propre essai restent les seuls repères sérieux.",
+    "src": "Prescription Sibelga et autocollants des bornes (R) ; partie neutre : hypothèse du projet (H)",
     "sec": "Sur la route"
   },
   {
@@ -319,8 +319,8 @@
   {
     "id": "borne-abimee",
     "q": "Une borne est abîmée ou en panne : qui prévenir ?",
-    "a": "À Bruxelles, pour une borne située sur la voie publique, le facilitateur régional des bornes de recharge indique qu'un défaut peut être signalé via l'application ou la plateforme Fix My Street (plateforme régionale de signalement d'incidents dans l'espace public, fixmystreet.brussels).\n\nDétail : cela concerne les bornes de la voie publique à Bruxelles. Pour une borne dans un parking privé ou un commerce, ou ailleurs en Belgique, le plus sûr est le numéro d'assistance inscrit sur la borne ou son autocollant, ou le bouton « Prévenir l'exploitant » de la fiche. Un signalement à Fix My Street ne change rien dans cette application : « En panne » ici reste un état signalé par les utilisateurs.",
-    "src": "Facilitateur Infrastructure de Recharge (Bruxelles Environnement), courriel du 20/11/2026 ; be.brussels, page FixMyStreet",
+    "a": "Le plus sûr est le numéro d'assistance inscrit sur la borne ou son autocollant, ou le bouton « Prévenir l'exploitant » de la fiche. À Bruxelles, un incident dans l'espace public se signale aussi sur la plateforme régionale Fix My Street (fixmystreet.brussels).\n\nUn signalement à Fix My Street ne change rien dans cette application : « En panne » ici reste un état signalé par les utilisateurs.",
+    "src": "be.brussels, page FixMyStreet (R)",
     "sec": "L'application et mes données"
   },
   {

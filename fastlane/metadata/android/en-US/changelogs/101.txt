@@ -1,0 +1,1 @@
+Text fix: FAQ entries (power filter, damaged charger) no longer rely on private replies; wording "field records".

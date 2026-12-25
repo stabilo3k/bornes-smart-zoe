@@ -570,6 +570,6 @@ object Voisins {
         val ko = pairs.any { (_, r) -> r.any { it.result == Result.REFUS } }
         val d = pairs.minOf { (n, _) -> Geo.distanceM(s.lat, s.lon, n.lat, n.lon) }.toInt()
         val what = when { ok && ko -> "des avis opposés"; ok -> "✓ ça charge"; else -> "✕ ne charge pas" }
-        return "Même site probable : à $d m, une autre borne a donné $what avec ce modèle de voiture, selon des conducteurs (hypothèse : deux bornes voisines n'ont pas forcément le même raccordement ; ce n'est pas un essai sur celle-ci)."
+        return "Même site probable : à $d m, une autre borne a donné $what avec ce modèle de voiture, selon des relevés de terrain (hypothèse : deux bornes voisines n'ont pas forcément le même raccordement ; ce n'est pas un essai sur celle-ci)."
     }
 }

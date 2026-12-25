@@ -133,7 +133,7 @@ class Release132Test {
     }
     @Test fun indice_pastilleVerteAvantViolet() {
         val i = Indice.of(conc(), emptyList(), null, listOf(Pastille("p", "osm-9", "verte", false, 1_700_000_000_000)))
-        assertEquals(Indice.FAVORABLE, i.niveau); assertTrue(i.texte.contains("selon des conducteurs")); assertFalse(i.texte.contains("P.F."))
+        assertEquals(Indice.FAVORABLE, i.niveau); assertTrue(i.texte.contains("selon des relevés de terrain")); assertFalse(i.texte.contains("P.F."))
     }
     @Test fun indice_violetEstFavorableMaisNonVerifie() {
         val i = Indice.of(conc(), emptyList(), null, emptyList())
