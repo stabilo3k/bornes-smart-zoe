@@ -1,7 +1,7 @@
 {
-  "versionCode": 100,
-  "versionName": "1.3.14",
-  "apk": "https://github.com/stabilo3k/bornes-smart-zoe/releases/download/v1.3.14/bornes-smart-zoe-1.3.14-code100.apk",
-  "page": "https://github.com/stabilo3k/bornes-smart-zoe/releases/tag/v1.3.14",
-  "notes": "Correction : le réglage « Afficher aussi les bornes du registre flamand » (1.3.13) ne peut plus faire planter l'application ; votre choix est conservé. Aucune autre modification."
+  "versionCode": 101,
+  "versionName": "1.3.15",
+  "apk": "https://github.com/stabilo3k/bornes-smart-zoe/releases/download/v1.3.15/bornes-smart-zoe-1.3.15-code101.apk",
+  "page": "https://github.com/stabilo3k/bornes-smart-zoe/releases/tag/v1.3.15",
+  "notes": "Correction : textes de la FAQ revus et formulations précisées. Aucun nouvel écran."
 }
