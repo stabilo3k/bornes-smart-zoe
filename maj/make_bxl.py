@@ -5,6 +5,7 @@ Source principale : WFS de Bruxelles Mobilité. SECOURS (décision de P.F., 15/1
 export GeoJSON de la copie du portail opendata.brussels.be de la Ville de Bruxelles (même jeu ; licence CC BY 4 indiquée par la Ville, réponse écrite du 15/12/2026).
 Essai réel du 15/12/2026 : le secours rend les mêmes 1752 bornes (mêmes identifiants et champs) que la source principale. En cas de doute (champ absent, moins de 500 bornes) le script échoue plutôt que d'écrire un fichier douteux."""
 import json, sys, urllib.request, datetime
+import uuid
 URL = ("https://data.mobility.brussels/geoserver/bm_equipment/wfs?service=WFS&version=2.0.0&request=GetFeature"
        "&typeNames=bm_equipment:evse&outputFormat=application/json&srsName=EPSG:4326")
 URL_SECOURS = "https://opendata.brussels.be/api/explore/v2.1/catalog/datasets/bornes-de-recharge-pour-voitures-electriques-rbc/exports/geojson"
@@ -39,8 +40,21 @@ def charger():
     return out, "opendata.brussels.be (Ville de Bruxelles, copie du jeu de Bruxelles Mobilité bm_equipment:evse, Paradigm / Eco-Movement), CC BY 4 ; secours"
 
 
+def contenu(out):
+    """Date de la fiche la plus récente (identifiants UUID v1) : âge du CONTENU, pas du téléchargement."""
+    ds = []
+    for r in out:
+        try:
+            u = uuid.UUID(r["i"])
+            if u.version == 1:
+                ds.append(datetime.datetime(1582, 10, 15) + datetime.timedelta(microseconds=u.time // 10))
+        except ValueError:
+            pass
+    return max(ds).date().isoformat() if ds else ""
+
+
 if __name__ == "__main__":
     out, generator = charger()
-    json.dump({"generator": generator, "date": datetime.date.today().isoformat(), "count": len(out), "stations": out},
+    json.dump({"generator": generator, "date": datetime.date.today().isoformat(), "contenu": contenu(out), "count": len(out), "stations": out},
               open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
     print(len(out), "bornes")

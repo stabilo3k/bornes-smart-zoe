@@ -10,6 +10,11 @@ def dates():
     f = json.load(open("data/fraicheur.json", encoding="utf-8")) if os.path.exists("data/fraicheur.json") else {}
     m = json.load(open("data/meta.json", encoding="utf-8"))
     f["fla"] = (m.get("files", {}).get("flandre-ac.json.gz") or {}).get("date", "")
+    for k, nom, champ in (("bxl_contenu", "bornes-bruxelles.json", "contenu"), ("wal_contenu", "bornes-wallonie.json", "donnees")):
+        try:
+            f[k] = json.load(open("data/" + nom, encoding="utf-8")).get(champ, "")
+        except Exception:
+            f[k] = ""
     return f
 def alertes(f, auj):
     a = []
@@ -25,6 +30,14 @@ def main():
     auj = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
     a = alertes(dates(), auj)
     for x in a: print("ALERTE", x)
+    f = dates()
+    for k in ("bxl_contenu", "wal_contenu"):  # AVIS seulement : ne change jamais le code de sortie
+        try:
+            age = (auj - datetime.date.fromisoformat(f.get(k, ""))).days
+        except ValueError:
+            continue
+        if age > 180:
+            print("AVIS contenu ancien : %s, %s (%d jours)" % (k.split("_")[0], f[k], age))
     sys.exit(1 if a else 0)
 if __name__ == "__main__":
     main()
