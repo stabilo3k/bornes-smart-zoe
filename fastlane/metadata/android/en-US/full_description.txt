@@ -1,6 +1,6 @@
 This app is intended only for drivers of a smart EQ fortwo (22 kW charger) and a Renault Zoé.
 
-According to drivers, these two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. This is not a general charging-point app: reports from other cars would skew the study. Five other models are offered because they are reported with the same problem: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. Working hypothesis (cause not proven): the on-board charger of these cars may require a neutral conductor, which is missing on part of the 3×230 V grids still found in Brussels and around (37 % of the wiring in 2019 according to the Brussels regulator).
+According to field reports, these two electric cars refuse to charge at certain public chargers in Belgium while other cars charge there without trouble. This is not a general charging-point app: reports from other cars would skew the study. Five other models are offered because they are reported with the same problem: smart EQ forfour, Twingo Electric and, according to unconfirmed sources, Renault Kangoo E-Tech, Nissan Townstar EV and Mercedes eCitan. Working hypothesis (cause not proven): the on-board charger of these cars may require a neutral conductor, which is missing on part of the 3×230 V grids still found in Brussels and around (37 % of the wiring in 2019 according to the Brussels regulator).
 
 Bornes Smart and Zoé helps you find where it charges and where it does not.
 
@@ -17,3 +17,5 @@ No ads, no tracking, no Google services. Map data © OpenStreetMap contributors,
 Important: the app shows user reports, not a guarantee. It does not replace advice from an electrician or the car maker. Never modify your electrical installation without a qualified professional. Only check your mobile phone when the car is parked; never whilst you are driving. This is an independent project, unrelated to smart, Mercedes-Benz, Renault or the charging point operators and manufacturers mentioned. The brand names and operator names are the property of their respective owners; they are used solely to indicate which cars the app is designed for and where the charging points are located.
 
 Privacy: no name, plate or account; random identifier (pseudonym); details in PRIVACY.md in the GitHub repository (github.com/stabilo3k/bornes-smart-zoe).
+
+Android 8 or later, 64-bit phones (arm64).

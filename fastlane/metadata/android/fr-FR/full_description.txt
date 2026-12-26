@@ -1,6 +1,6 @@
 Cette application est destinée uniquement aux conducteurs d'une smart EQ fortwo (chargeur 22 kW) et d'une Renault Zoé.
 
-Selon des conducteurs, ces deux voitures électriques refusent de charger sur certaines bornes belges alors que d'autres voitures y chargent normalement. Ce n'est pas une application générale sur les bornes : des relevés d'autres voitures fausseraient l'étude. Cinq autres modèles sont proposés car signalés avec le même problème : smart EQ forfour, Twingo électrique et, selon des sources non confirmées, Renault Kangoo E-Tech, Nissan Townstar EV et Mercedes eCitan. Hypothèse de travail (cause non prouvée) : le chargeur embarqué de ces voitures exigerait un conducteur neutre, absent d'une partie des réseaux 3×230 V encore présents à Bruxelles et autour (selon le régulateur bruxellois, 37 % du câblage en 2019).
+Selon des relevés de terrain, ces deux voitures électriques refusent de charger sur certaines bornes belges alors que d'autres voitures y chargent normalement. Ce n'est pas une application générale sur les bornes : des relevés d'autres voitures fausseraient l'étude. Cinq autres modèles sont proposés car signalés avec le même problème : smart EQ forfour, Twingo électrique et, selon des sources non confirmées, Renault Kangoo E-Tech, Nissan Townstar EV et Mercedes eCitan. Hypothèse de travail (cause non prouvée) : le chargeur embarqué de ces voitures exigerait un conducteur neutre, absent d'une partie des réseaux 3×230 V encore présents à Bruxelles et autour (selon le régulateur bruxellois, 37 % du câblage en 2019).
 
 Bornes Smart et Zoé aide à savoir où ça charge, et où ça ne charge pas.
 
@@ -17,3 +17,5 @@ Sans publicité, sans pistage, sans services Google. Cartes © contributeurs Ope
 Important : l'application donne des relevés d'utilisateurs, pas une garantie. Elle ne remplace pas l'avis d'un électricien ni celui du constructeur. Ne modifiez jamais votre installation électrique sans un professionnel qualifié. À consulter voiture garée, jamais en conduisant. Projet indépendant, sans lien avec smart, Mercedes-Benz, Renault ni avec les exploitants et fabricants de bornes cités. Les marques et les noms d'exploitants appartiennent à leurs titulaires ; ils ne servent qu'à dire à quelles voitures l'application s'adresse et où se trouvent les bornes.
 
 Confidentialité : aucun nom, plaque ni compte ; identifiant aléatoire (pseudonyme) ; détail dans PRIVACY.md du dépôt GitHub (github.com/stabilo3k/bornes-smart-zoe).
+
+Android 8 ou plus, téléphones 64 bits (arm64).
