@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "listes": {
   "bxl": {
    "n": 1752,
@@ -34,11 +34,11 @@
    }
   },
   "osm": {
-   "n": 6159,
-   "avec_position": 6159,
+   "n": 6158,
+   "avec_position": 6158,
    "id_doubles": 0,
    "sans_exploitant": 2220,
-   "sans_exploitant_pct": 36.04,
+   "sans_exploitant_pct": 36.05,
    "hors_boite": 0,
    "positions_identiques_meme_exploitant": 223,
    "paires_exploitants_differents_10m": 64
@@ -79,11 +79,11 @@
    }
   },
   "osm": {
-   "n": 6159,
-   "avec_position": 6159,
+   "n": 6158,
+   "avec_position": 6158,
    "id_doubles": 0,
    "sans_exploitant": 2220,
-   "sans_exploitant_pct": 36.04,
+   "sans_exploitant_pct": 36.05,
    "hors_boite": 0,
    "positions_identiques_meme_exploitant": 223,
    "paires_exploitants_differents_10m": 64
