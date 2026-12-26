@@ -31,6 +31,7 @@ def main():
         m = re.match(r"POINT \(([-\d.]+) ([-\d.]+)\)", r0.get("WKT_GEOM", ""))
         if not m: continue
         lo, la = tr.transform(float(m.group(1)), float(m.group(2)))
+        if round(la, 2) == round(la, 5) and round(lo, 2) == round(lo, 5): continue  # position « ronde » de remplissage (passe 5, B03)
         kw = max((float(x["PUISSANCE_KW"]) for x in lst if x["PUISSANCE_KW"]), default=0.0)
         adr = " ".join(x for x in (r0["ADRESSE"], r0["CODE_POSTAL"], r0["VILLE"]) if x).strip()
         out.append({"i": ("o" + eid[1:] if eid.startswith("x") else eid.replace("-", "")[:8] + eid[-4:]), "la": round(la, 5), "lo": round(lo, 5), "o": r0["OPERATEUR"], "a": adr,

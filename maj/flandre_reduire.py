@@ -65,7 +65,7 @@ def lire(p):
                 R.append({"id": q["uniek_identificatienummer"], "uitbater": q["uitbater"], "kw": q["maximaal_vermogen_kw"],
                           "stroom": q["stroomtype"], "lat": q["latitude"], "lon": q["longitude"], "gemeente": q["gemeente"],
                           "adres": q["adres"], "evse": q["evse"], "toegang": q["toegankelijkheid"]})
-        return R
+        return [r for r in R if not (round(r["lat"], 2) == r["lat"] and round(r["lon"], 2) == r["lon"])]  # positions « rondes » de remplissage (passe 5, B03)
     return Q.charge(p)
 def main(src, out, qual, attendu=None):
     attendu = int(attendu) if attendu else None
