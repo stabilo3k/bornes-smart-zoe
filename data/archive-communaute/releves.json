@@ -2,7 +2,7 @@
  {
   "client_id": "u7a026b639a1a4efb",
   "station_id": "user-3bf4746c-53c",
-  "station_name": "Nouvelle borne",
+  "station_name": "Borne ajoutée par un utilisateur",
   "lat": 50.90643,
   "lon": 4.30279,
   "current": "AC",
@@ -216,7 +216,7 @@
  {
   "client_id": "ua19194c8c1ac4f6f",
   "station_id": "user-3bf4746c-53c",
-  "station_name": "Nouvelle borne",
+  "station_name": "Borne ajoutée par un utilisateur",
   "lat": 50.90643,
   "lon": 4.30279,
   "current": "AC",

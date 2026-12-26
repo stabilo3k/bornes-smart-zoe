@@ -15,9 +15,26 @@ Application Android gratuite, libre et sans publicité : les conducteurs de **sm
 
 ---
 
-Contexte : une partie du réseau belge est en 3×230 V sans neutre. Selon des conducteurs, certaines voitures refusent alors de charger ; c'est une hypothèse de travail, la cause exacte n'est pas prouvée. Aucune base publique n'indique le neutre ; l'information vient des essais des conducteurs.
+Contexte : une partie du réseau belge est en 3×230 V sans neutre. Selon des relevés de terrain, certaines voitures ne chargent alors pas ; c'est une hypothèse de travail, la cause exacte n'est pas prouvée. Aucune base publique n'indique le neutre ; l'information vient de relevés de terrain.
 
-État : version 1.3.15 (correction de textes de la FAQ ; le serveur flamand n'est interrogé que si vous l'activez ; fonctions de la 1.3.11). Deux gros boutons « Ça charge » / « Ne charge pas » : l'app prend la position GPS, retrouve la borne (listes intégrées de Belgique et de Bruxelles, données ouvertes flamandes, OpenStreetMap), demande confirmation et enregistre. Carte colorée par voiture, fiches de borne (adresse, source, points, prises, téléphone d'assistance, boutons Appeler et Formulaire de contact pour prévenir l'exploitant), pannes et états (dont « Panne réglée »), bouton « Sticker sur la borne » (constat visuel du sticker collé sur la borne, jamais compté dans le verdict), lecture du QR de la borne (sur le téléphone, aucune image gardée), anneaux « à essayer » (violet, bornes classées 400 V par Bruxelles Mobilité) et « probablement non compatible » (gris, liste « 230 V » de TotalEnergies, données du 16/11/2026) : des hypothèses, non mesurées. Filtre « nouvelles bornes », Urgence batterie, FAQ sourcée avec sommaire, écran « À propos », mode démo (position fictive, rien n'est enregistré) et mode essai (rien n'est envoyé), export et import de vos relevés, mise à jour automatique des listes de bornes (dossier `data/`). Relevés partagés (identifiant aléatoire, pseudonyme) sur un serveur Supabase : installation décrite dans `docs/LISEZ-MOI-SQL.md`. Si le serveur s'arrête, l'application continue de fonctionner hors ligne.
+État : version 1.3.15 (correction de textes de la FAQ ; le serveur flamand n'est interrogé que si vous l'activez ; fonctions de la 1.3.11). Deux gros boutons « Ça charge » / « Ne charge pas » : l'app prend la position GPS, retrouve la borne (listes intégrées de Belgique et de Bruxelles, données ouvertes flamandes, OpenStreetMap), demande confirmation et enregistre. Carte colorée par voiture, fiches de borne (adresse, source, points, prises, téléphone d'assistance, boutons Appeler et Formulaire de contact pour prévenir l'exploitant), pannes et états (dont « Panne réglée »), bouton « Sticker sur la borne » (constat visuel du sticker collé sur la borne, jamais compté dans le verdict), lecture du QR de la borne (sur le téléphone, aucune image gardée), anneaux « à essayer » (violet, bornes classées 400 V par Bruxelles Mobilité) et « indice défavorable » (gris : borne citée dans la liste « 230 V » transmise par un exploitant, données du 16/11/2026 ; source dans `DATA-LICENCE.md`) : des hypothèses du projet, non mesurées, que l'exploitant n'a pas formulées (la version 1.3.15 affiche encore « probablement non compatible »). Filtre « nouvelles bornes », Urgence batterie, FAQ sourcée avec sommaire, écran « À propos », mode démo (position fictive, rien n'est enregistré) et mode essai (rien n'est envoyé), export et import de vos relevés, mise à jour automatique des listes de bornes (dossier `data/`). Relevés partagés (identifiant aléatoire, pseudonyme) sur un serveur Supabase : installation décrite dans `docs/LISEZ-MOI-SQL.md`. Si le serveur s'arrête, l'application continue de fonctionner hors ligne.
+
+## Limites
+
+Application fournie sans garantie (licence GPL). Les relevés et les estimations sont des indications, jamais une promesse : vous restez seul juge de votre trajet et de votre recharge. À consulter voiture garée.
+
+## Réclamation (exploitants, propriétaires de bornes, personnes concernées)
+
+Vous exploitez ou possédez une borne citée, ou une information vous concerne : vous pouvez demander une correction, un complément ou un retrait.
+
+1. Écrivez par la page « Issues » de ce dépôt, sans donnée personnelle ni document confidentiel : un contact privé vous est alors proposé.
+2. Indiquez la borne (nom, adresse ou identifiant affiché), ce qui est contesté (relevé, état, indice, nom, numéro, position), ce que vous demandez et à quel titre vous écrivez.
+3. Accusé de réception sous 7 jours. En cas d'erreur manifeste, de donnée personnelle ou de borne privée, la ligne est masquée dès l'accusé de réception, le temps de l'examen.
+4. Réponse motivée sous 30 jours : correction, retrait (serveur et archive publique, par la liste d'exclusion) ou maintien avec l'explication. Un relevé exact et daté n'est pas retiré au seul motif qu'il déplaît ; il peut être complété.
+5. Vous pouvez faire ajouter une courte précision factuelle (par exemple « borne remplacée en telle année »), datée et avec son auteur, à l'archive publique.
+6. Limites : les copies déjà faites par des tiers sous licence ouverte ne peuvent pas être rappelées ; les versions déjà installées affichent la correction à leur prochaine mise à jour des données.
+
+Le projet est bénévole et indépendant ; il ne juge ni les bornes ni leurs exploitants : il rapporte, selon des relevés de terrain, si deux modèles de voiture y ont chargé.
 
 ## Captures d’écran
 
@@ -34,4 +51,4 @@ Aucun nom, plaque, numéro de châssis ni position d'utilisateur dans ce dépôt
 
 Source du code : le dossier `app/` de chaque release correspond au code de la **version 1.3.15** (tag `v1.3.15`, commit 87b5c6a ; la 1.3.14 : commit ab9496b ; la 1.3.12 : commit 2f197c0 ; la 1.3.11 : commit b9f8730) ; les releases 1.3.2 à 1.3.6 ont été publiées avec un `app/` resté à la 1.3.1 (voir la note de chacune).
 
-Projet indépendant, non affilié à Smart, Mercedes-Benz, Renault ni aux exploitants de bornes cités ; les noms de marques ne servent qu'à décrire les voitures concernées.
+Projet indépendant, sans lien avec smart, Mercedes-Benz, Renault ni avec les exploitants et fabricants de bornes cités. Les marques et les noms d'exploitants appartiennent à leurs titulaires ; ils ne servent qu'à dire à quelles voitures l'application s'adresse et où se trouvent les bornes.

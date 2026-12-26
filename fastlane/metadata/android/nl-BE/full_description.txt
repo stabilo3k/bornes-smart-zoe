@@ -14,6 +14,6 @@ Bornes Smart et Zoé helpt je te vinden waar het wel en waar het niet laadt.
 
 Geen advertenties, geen tracking, geen Google-diensten. Kaartgegevens © OpenStreetMap-bijdragers, kaarttegels van OpenFreeMap. De meldingen worden gedeeld via een Supabase-server in de Europese Unie. De interface van de app is in het Frans.
 
-Belangrijk: de app toont meldingen van gebruikers, geen garantie. Ze vervangt het advies van een elektricien of van de constructeur niet. Wijzig nooit je elektrische installatie zonder gekwalificeerde vakman. Onafhankelijke app, niet verbonden met Renault, Nissan, Mercedes-Benz of smart.
+Belangrijk: de app toont meldingen van gebruikers, geen garantie. Ze vervangt het advies van een elektricien of van de constructeur niet. Wijzig nooit je elektrische installatie zonder gekwalificeerde vakman. Kijk alleen op uw telefoon als de auto geparkeerd staat, nooit tijdens het rijden. Dit is een onafhankelijk project dat geen banden heeft met smart, Mercedes-Benz, Renault of de genoemde exploitanten en fabrikanten van laadpalen. De merknamen en namen van exploitanten zijn eigendom van hun respectieve eigenaren; ze worden uitsluitend gebruikt om aan te geven voor welke auto’s de app bedoeld is en waar de laadpalen zich bevinden.
 
 Privacy: geen naam, nummerplaat of account; willekeurige ID (pseudoniem); details in PRIVACY.md in de GitHub-repository (github.com/stabilo3k/bornes-smart-zoe).

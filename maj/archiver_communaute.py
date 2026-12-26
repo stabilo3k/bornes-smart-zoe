@@ -61,6 +61,8 @@ def minimiser(table, r):
     """Minimisation avant publication (25/11/2026) : la date est tronquée au jour (jamais l'heure : avec peu de contributeurs, des horaires et des
     lieux publics décrivent les déplacements d'une personne) et la position de la borne est arrondie à 5 décimales (environ 1 m)."""
     r = dict(r)
+    if str(r.get("station_id", "")).startswith("user-") and "station_name" in r:
+        r["station_name"] = "Borne ajoutée par un utilisateur"  # le nom saisi librement n'est pas publié
     if table != "releves" and isinstance(r.get("created_at"), str):
         r["created_at"] = r["created_at"][:10]
     if isinstance(r.get("ts"), str):
