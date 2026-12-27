@@ -1,21 +1,21 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "osm": "bornes-be-osm.json",
  "bxl": "bornes-bruxelles.json",
  "note": "Listes de bornes (OpenStreetMap ODbL ; Bruxelles Mobilité CC BY). Voir DATA-LICENCE.md.",
  "wal": "bornes-wallonie.json",
  "files": {
   "bornes-be-osm.json": {
-   "sha256": "24ce7192240dcce0d23892df0ad2dd75826f8e2e385ec8144e5aa33c615c9af4",
-   "n": 6158
+   "sha256": "6387975c416581490e180ab02206458edf7746bacee375359a5d118cc1f2a973",
+   "n": 6161
   },
   "bornes-bruxelles.json": {
-   "sha256": "273ad4bf1b5ebc29a7573059b82808b6269f8f6976c21521025ef0f69fa0bb96",
+   "sha256": "282149777cf326fa4d749460b1438860c7e176d0258778025816cb2ec18914a0",
    "n": 1752
   },
   "bornes-wallonie.json": {
-   "sha256": "bdfd598107628dd4c97c6d1a65f8f8de69de1cf81c06a9f1720f16fe86301260",
-   "n": 3533
+   "sha256": "a30333dbe35cd7ae55a3075ae4e1fad89b652882be6190c702d6a9d51a808e76",
+   "n": 3532
   },
   "flandre-ac.json.gz": {
    "sha256": "7833d8e5295bb15e1d0a99a082cd69b0e0c423ea85708e9022a51497ebc531df",
