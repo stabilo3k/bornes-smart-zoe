@@ -1,0 +1,1 @@
+Fix: one FAQ text rewritten; a row rejected by the server no longer blocks the others from being sent.

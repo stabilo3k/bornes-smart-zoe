@@ -1,0 +1,1 @@
+Correction : un texte de la FAQ réécrit ; une ligne refusée par le serveur ne bloque plus l'envoi des autres.

@@ -117,10 +117,24 @@ object Sync {
 
     /** Code renvoyé à upload() : 2xx = envoyé ; [REJECTED] = ligne refusée définitivement (violation de contrainte, SQLSTATE 23xxx) ; tout autre = à réessayer plus tard. */
     internal const val REJECTED = 400
+    /** Refus propre à UNE ligne (règle de sécurité de la ligne, colonne inconnue, contrôle du serveur hors plafond) : la ligne reste en attente, les suivantes partent. */
+    internal const val LIGNE = 422
     internal fun classify(code: Int, err: String?): Int = when {
         code in 200..299 -> code
         code in 400..499 && err != null && Regex("\"code\"\\s*:\\s*\"2[23]").containsMatchIn(err) -> REJECTED // 22xxx = donnée mal formée (date, type), 23xxx = contrainte
+        code in 400..499 && code != 408 && code != 429 && err != null && refusDeLigne(err) -> LIGNE
         else -> -1
+    }
+
+    /** Réseau, 5xx, clé refusée ou plafond quotidien = on s'arrête ; seul un refus qui tient à la ligne laisse passer les suivantes. */
+    private fun refusDeLigne(err: String): Boolean {
+        val c = Regex("\"code\"\\s*:\\s*\"([A-Z0-9]+)\"").find(err)?.groupValues?.get(1) ?: return false
+        return when (c) {
+            "42501" -> err.contains("row-level security")
+            "PGRST204", "42703" -> true
+            "P0001" -> listOf("quotidienne", "globale", "table pleine").none { err.contains(it) }
+            else -> false
+        }
     }
 
     private fun call(path: String, method: String, body: String?, prefer: String? = null): Resp {
@@ -176,7 +190,7 @@ object Sync {
                 val one = JSONArray().put(chunk.get(k))
                 val c1 = post(one.toString())
                 if (c1 == REJECTED) rejected++
-                if (c1 in 200..299 || c1 == REJECTED) done += ids(one) else return done
+                if (c1 in 200..299 || c1 == REJECTED) done += ids(one) else if (c1 != LIGNE) return done
             }
         }
         return done

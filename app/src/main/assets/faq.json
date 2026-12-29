@@ -201,12 +201,11 @@
     "sec": "Chez moi"
   },
   {
-    "id": "cas-transfo-observe",
-    "q": "Une Smart a-t-elle déjà chargé derrière un transformateur ?",
-    "a": "Oui, un cas rapporté : lent (environ 2 à 3 kW), mais ça a chargé.\n\nDétail : Un utilisateur bruxellois (2025) a vu sa Smart EQ 22 kW refuser sur une prise en 3×230 V (voyant orange, cycles), puis charger derrière un transformateur de séparation monophasé de 2,5 kVA prêté par son vendeur, branché sur une prise murale ordinaire. Il se souvient qu'il fallait compter toute la nuit. Le raccordement du neutre à la terre au secondaire n'a pas été vérifié : c'est un cas observé, pas une preuve du mécanisme. Un transformateur monophasé de 2,5 kVA limite à environ 2,3–2,5 kW, soit environ le dixième de ce que le chargeur 22 kW peut faire. Ne copiez pas ce montage : un transformateur se choisit, se câble et se protège par un électricien agréé.\n\nSchéma d'exemple (dessin 3D schématique, proportions indicatives, ce n'est pas un plan de montage) : 1 prise murale 230 V ; 2 coffret de protection 10 A ; 3 transformateur de séparation 2,5 kVA, monophasé, environ 30 kg ; 4 câble de charge Mode 2 avec boîtier à voyants ; 5 Smart EQ fortwo ; 6 chariot. Le « ? » marque ce qu'on ignore : si le secondaire était relié à la terre ou non.",
-    "src": "Observation d'un utilisateur ; fiche technique du transformateur",
-    "img": "faq-transfo-3d.png",
-    "sec": "Chez moi"
+   "id": "cas-transfo-observe",
+   "q": "Une Smart a-t-elle déjà chargé derrière un transformateur ?",
+   "a": "Oui, un cas rapporté (R, un seul) : lent (environ 2 à 3 kW), mais ça a chargé.\n\n**Sécurité.** Ne reliez jamais vous-même un neutre, une phase ou la terre, et n'achetez aucun adaptateur qui simule un neutre ou une terre. Toute intervention sur l'installation, y compris une liaison à la terre, revient à un électricien agréé et au gestionnaire de réseau (voir « Un transformateur règle-t-il le problème ? »).\n\n- **Le cas.** Selon des relevés de terrain (un seul cas), une Smart EQ 22 kW a refusé en 3×230 V (voyant orange, cycles), puis a chargé lentement derrière un transformateur de séparation monophasé de petite puissance.\n- **Puissance.** Un petit transformateur monophasé limite la puissance à quelques kW, soit environ le dixième de ce que le chargeur 22 kW peut faire.\n- **Principe.** Selon des fabricants de transformateurs d'isolement (fiche Noratel, V), un transformateur de séparation dont un fil de sortie est relié à la terre recrée un réseau avec neutre (TN-S).\n- **Réserves.** La liaison à la terre de cet appareil n'a pas été relevée : elle reste inconnue. Le constructeur de la voiture n'a pas confirmé la cause. Ce montage ne se généralise pas aux bornes publiques.",
+   "src": "Relevé de terrain (R, un cas) ; principe du neutre à la terre au secondaire : fiche Noratel 1RT-LI PEN (V) ; liaison de cet appareil non relevée ; cause non confirmée par le constructeur",
+   "sec": "Chez moi"
   },
   {
     "id": "bornes-3x230",
