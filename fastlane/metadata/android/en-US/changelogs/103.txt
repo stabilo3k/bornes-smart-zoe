@@ -1,0 +1,1 @@
+Fix: the map now also works on phones without Vulkan (rendered with OpenGL ES).

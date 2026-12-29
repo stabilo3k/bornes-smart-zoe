@@ -1,0 +1,1 @@
+Correctie: de kaart werkt nu ook op telefoons zonder Vulkan (weergave met OpenGL ES).

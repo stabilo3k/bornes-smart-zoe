@@ -12,8 +12,8 @@ android {
         applicationId = "org.borneneutre.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 102
-        versionName = "1.3.16"
+        versionCode = 103
+        versionName = "1.3.17"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
     // Deux variantes, même versionCode : « fdroid » (aucune vérification de mise à jour ; F-Droid s'en charge) et « github » (vérification de data/version.json).
@@ -58,7 +58,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-    implementation("org.maplibre.gl:android-sdk:13.7.1")
+    implementation("org.maplibre.gl:android-sdk-opengl:13.7.1")
     // Lecteur de QR des bornes : CameraX et ZXing (Apache 2.0), lecture sur le téléphone, aucune image conservée
     implementation("androidx.camera:camera-core:1.3.4")
     implementation("androidx.camera:camera-camera2:1.3.4")
