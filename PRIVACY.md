@@ -1,6 +1,6 @@
 # Politique de confidentialité / Privacy policy / Privacybeleid
 
-Application « Bornes Smart et Zoé » (org.borneneutre.app). Dernière mise à jour : 29/12/2026 (version publiée : 1.3.16 ; numéro d'assistance, heure des états de borne, adresse IP, ordre autocollant et résultat de la 1.4).
+Application « Bornes Smart et Zoé » (org.borneneutre.app). Dernière mise à jour : 30/12/2026 (version publiée : 1.3.18 ; numéro d'assistance, heure des états de borne, adresse IP, ordre autocollant et résultat de la 1.4).
 
 ## Français
 

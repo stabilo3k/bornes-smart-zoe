@@ -1,7 +1,7 @@
 {
-  "versionCode": 102,
-  "versionName": "1.3.16",
-  "apk": "https://github.com/stabilo3k/bornes-smart-zoe/releases/download/v1.3.16/bornes-smart-zoe-1.3.16-code102.apk",
-  "page": "https://github.com/stabilo3k/bornes-smart-zoe/releases/tag/v1.3.16",
-  "notes": "Correction : un texte de la FAQ réécrit ; une ligne refusée par le serveur ne bloque plus l'envoi des autres. Aucun nouvel écran."
+  "versionCode": 104,
+  "versionName": "1.3.18",
+  "apk": "https://github.com/stabilo3k/bornes-smart-zoe/releases/download/v1.3.18/bornes-smart-zoe-1.3.18-code104.apk",
+  "page": "https://github.com/stabilo3k/bornes-smart-zoe/releases/tag/v1.3.18",
+  "notes": "Correction : « Annuler » rend le relevé remplacé ; envois en attente repris ; pannes, autocollants et fiches des autres de nouveau lus. Aucun nouvel écran."
 }
