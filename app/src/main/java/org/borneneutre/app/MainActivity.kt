@@ -553,7 +553,7 @@ fun App() {
             if (raw != null) {
                 val parsed = runCatching { Overpass.parse(raw) }.getOrNull()
                 if (parsed != null && parsed.isNotEmpty()) {
-                    withContext(Dispatchers.IO) { f.writeTextAtomic(raw) }
+                    withContext(Dispatchers.IO) { runCatching { f.writeTextAtomic(raw) } }
                     cacheOsm = parsed
                     prefs.edit().putLong("last_refresh", System.currentTimeMillis()).apply()
                 }
@@ -586,6 +586,7 @@ fun App() {
     }
 
     var syncStatus by remember { mutableStateOf("") }
+    var lastSyncTry by remember { mutableStateOf(0L) } // 1.3.18 : dernier lancement de l'envoi
     fun markEssai(id: String) { if (essai) { prefs.edit().putStringSet("essai_ids", (prefs.getStringSet("essai_ids", emptySet()) ?: emptySet()) + id).apply(); essaiN = prefs.getStringSet("essai_ids", emptySet())?.size ?: 0 } }
     fun clearEssai() {
         if (demo) return
@@ -600,14 +601,15 @@ fun App() {
     }
     fun runSync() {
         if (demo) return
+        lastSyncTry = System.currentTimeMillis()
         scope.launch {
             val ex = prefs.getStringSet("essai_ids", emptySet()) ?: emptySet()
             val local = (seedStations + userStations).associateBy { it.id }
-            val res = withContext(Dispatchers.IO) { Sync.sync(ctx, userReleves.filter { it.id !in ex }, local + osmStations.associateBy { it.id }) } .also { syncStatus = Sync.status } ?: run { syncStatus = Sync.status; return@launch }
-            val parsed = runCatching { Sync.fromRows(res.first, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), local.keys, Sync.ownCounts(userReleves, Sync.loadSynced(ctx))) }.getOrNull() ?: return@launch
-            commuStations = parsed.first
-            commuReleves = parsed.second
-            Store.saveCommunity(ctx, res.first)
+            val res = withContext(Dispatchers.IO) { Sync.sync(ctx, userReleves.filter { it.id !in ex }, local + osmStations.associateBy { it.id }) }
+            syncStatus = Sync.status
+            // 1.3.18 : si la lecture des relevés échoue, on saute seulement cette lecture : les états, stickers et fiches en attente partent quand même.
+            val parsed = if (res == null) null else runCatching { Sync.fromRows(res.first, (seedReleves + userReleves).map { it.id }.toSet() + (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()), local.keys, Sync.ownCounts(userReleves, Sync.loadSynced(ctx))) }.getOrNull()
+            if (res != null && parsed != null) { commuStations = parsed.first; commuReleves = parsed.second; Store.saveCommunity(ctx, res.first) }
             val raw = withContext(Dispatchers.IO) { Sync.syncEtats(ctx, userEtats.filter { it.id !in ex }, local + osmStations.associateBy { it.id }) }
             if (raw != null) runCatching { Sync.etatsFromRows(raw) }.getOrNull()?.let { commuEtats = it; Store.saveCommunityEtats(ctx, it) }
             val rawP = withContext(Dispatchers.IO) { Sync.syncPastilles(ctx, userPastilles.filter { it.id !in ex }, local + osmStations.associateBy { it.id }) }
@@ -620,6 +622,7 @@ fun App() {
     var lastSaved by remember { mutableStateOf<String?>(null) }
     var lastPast by remember { mutableStateOf<String?>(null) }
     var secondsPast by remember { mutableStateOf(0) }
+    var lastReplaced by remember { mutableStateOf<List<Releve>>(emptyList()) } // 1.3.18 : relevés du jour remplacés par le dernier, rendus par « Annuler »
     fun saveReleve(stationId: String?, lat: Double, lon: Double, result: Result, newName: String = "", share: Boolean = true, remote: Boolean = false, ts: String = LocalDate.now().toString(), kw: Double? = null, motif: String = "", demarrage: String = "") {
         if (demo) { Toast.makeText(ctx, "Mode démo : rien n'est enregistré ni envoyé.", Toast.LENGTH_SHORT).show(); return }
         var sid = stationId
@@ -636,6 +639,7 @@ fun App() {
         markEssai(rid)
         val exE = prefs.getStringSet("essai_ids", emptySet()) ?: emptySet() // un relevé d'essai ne remplace jamais un vrai relevé, et inversement
         val replaced = userReleves.filter { it.stationId == sid && it.ts == ts && it.car == myCar && !it.seed && ((it.id in exE) == essai) }
+        lastReplaced = replaced
         // Un relevé corrigé le même jour : l'ancien reste sur le serveur ; on retient son identifiant pour ne pas le réafficher comme relevé « de la communauté ».
         if (replaced.isNotEmpty()) prefs.edit().putStringSet("replaced_rids", (prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet()) + replaced.map { it.id }).apply()
         val ur = userReleves.filterNot { it.stationId == sid && it.ts == ts && it.car == myCar && !it.seed && ((it.id in exE) == essai) } + Releve(rid, sid, ts, result, "", false, myCar, remote, kw, motif, demarrage)
@@ -656,7 +660,10 @@ fun App() {
     }
     fun undoLast() {
         val rid = lastSaved ?: return
-        userReleves = userReleves.filter { it.id != rid }
+        // 1.3.18 : annuler rend aussi le relevé que celui-ci remplaçait.
+        userReleves = Annulation.releves(userReleves, rid, lastReplaced)
+        if (lastReplaced.isNotEmpty()) prefs.edit().putStringSet("replaced_rids", Annulation.masques(prefs.getStringSet("replaced_rids", emptySet()) ?: emptySet(), lastReplaced)).apply()
+        lastReplaced = emptyList()
         Store.saveUser(ctx, userStations, userReleves)
         lastSaved = null
     }
@@ -736,6 +743,16 @@ fun App() {
         }
         runSync()
     }
+
+    // 1.3.18 : au retour dans l'application, un envoi resté « en attente » repart (réseau revenu entre-temps). Pas pendant le délai d'annulation : l'envoi part de toute façon à la fin des 8 s.
+    val cycle = LocalLifecycleOwner.current.lifecycle
+    var retours by remember { mutableStateOf(0) }
+    DisposableEffect(cycle) {
+        val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) retours++ }
+        cycle.addObserver(o)
+        onDispose { cycle.removeObserver(o) }
+    }
+    LaunchedEffect(retours) { if (lastSaved == null && lastPast == null && Sync.aRelancer(syncStatus, lastSyncTry, System.currentTimeMillis())) runSync() }
 
     androidx.activity.compose.BackHandler(enabled = selectedId != null || tapEstimate != null) { selectedId = null; tapEstimate = null }
 

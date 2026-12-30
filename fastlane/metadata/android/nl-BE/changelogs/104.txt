@@ -1,0 +1,1 @@
+Correctie: Ongedaan maken herstelt de vervangen melding; invoer beter beschermd bij volle opslag; wachtende verzendingen hervatten bij terugkeer in de app; storingen, stickers en fiches van anderen weer gelezen; de reden van een weigering gaat niet meer verloren als de server hapert.

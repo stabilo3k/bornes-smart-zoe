@@ -1,0 +1,1 @@
+Correction : « Annuler » rend le relevé remplacé ; saisies mieux protégées si le stockage est plein ; envois en attente repris au retour dans l'app ; pannes, autocollants et fiches des autres de nouveau lus ; le motif d'un refus n'est plus perdu si le serveur répond mal.

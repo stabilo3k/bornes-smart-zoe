@@ -1,0 +1,1 @@
+Fix: Undo restores the replaced report; entries better protected when storage is full; pending uploads resume when you return to the app; other drivers' faults, stickers and station details are read again; a refusal's reason is no longer lost when the server misbehaves.

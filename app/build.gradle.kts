@@ -12,8 +12,8 @@ android {
         applicationId = "org.borneneutre.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 103
-        versionName = "1.3.17"
+        versionCode = 104
+        versionName = "1.3.18"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
     // Deux variantes, même versionCode : « fdroid » (aucune vérification de mise à jour ; F-Droid s'en charge) et « github » (vérification de data/version.json).

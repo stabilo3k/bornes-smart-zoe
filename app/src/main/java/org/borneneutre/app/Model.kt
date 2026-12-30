@@ -122,8 +122,17 @@ fun verdictsByModel(releves: List<Releve>, myCar: String): List<ModelVerdict> {
 /** Écriture atomique : fichier temporaire puis renommage, pour qu'une coupure ne laisse jamais un fichier tronqué. */
 fun File.writeTextAtomic(text: String) {
     val tmp = File(parentFile, name + ".tmp")
-    tmp.writeText(text)
-    if (!tmp.renameTo(this)) { writeText(text); tmp.delete() }
+    // 1.3.18 : les octets sont poussés sur le disque (fsync) avant le renommage ; si l'écriture échoue, l'ancien fichier reste entier et l'erreur est levée (jamais d'écriture qui tronque).
+    try { java.io.FileOutputStream(tmp).use { o -> o.write(text.toByteArray(Charsets.UTF_8)); o.flush(); o.fd.sync() } } catch (e: java.io.IOException) { tmp.delete(); throw e }
+    if (tmp.renameTo(this)) return
+    Thread.sleep(50)
+    if (!tmp.renameTo(this)) throw java.io.IOException("renommage impossible : $name")
+}
+
+/** « Annuler » un relevé : le retire et rend ceux qu'il remplaçait (même jour, même borne, même voiture), qui cessent aussi d'être masqués. */
+internal object Annulation {
+    fun releves(tous: List<Releve>, rid: String, remplaces: List<Releve>): List<Releve> = tous.filter { it.id != rid } + remplaces
+    fun masques(ids: Set<String>, remplaces: List<Releve>): Set<String> = ids - remplaces.map { it.id }.toSet()
 }
 
 object Store {
@@ -147,7 +156,7 @@ object Store {
     fun loadPriors(@Suppress("UNUSED_PARAMETER") ctx: Context): Map<String, Double> = emptyMap() // 1.3.2 : les a priori arbitraires ne nourrissent plus aucun libellé (remplacés par Indice)
 
     fun loadPhones(ctx: Context): Map<String, Int> = try { File(ctx.filesDir, "pastilles-phones.json").takeIf { it.exists() }?.readText()?.let { Pastilles.phonesFromRows(it) } ?: emptyMap() } catch (_: Exception) { emptyMap() }
-    fun savePhones(ctx: Context, json: String) { try { File(ctx.filesDir, "pastilles-phones.json").writeTextAtomic(json) } catch (_: Exception) {} }
+    fun savePhones(ctx: Context, json: String) { enArriere { try { File(ctx.filesDir, "pastilles-phones.json").writeTextAtomic(json) } catch (_: Exception) {} } }
 
     fun parsePriors(json: String): Map<String, Double> {
         val a = JSONObject(json).getJSONArray("priors")
@@ -157,23 +166,26 @@ object Store {
         }
     }
 
-    fun saveCommunity(ctx: Context, json: String) { try { File(ctx.filesDir, "community.json").writeTextAtomic(json) } catch (_: Exception) {} }
+    /** 1.3.18 : les copies de la communauté (relisibles depuis le serveur) s'écrivent sur un fil unique, dans l'ordre, hors du fil d'affichage (l'écriture poussée sur disque est plus lente). */
+    private val arriere: java.util.concurrent.ExecutorService by lazy { java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "store-cache").apply { isDaemon = true } } }
+    private fun enArriere(tache: () -> Unit) { try { arriere.execute { try { tache() } catch (_: Exception) {} } } catch (_: Exception) {} }
+    fun saveCommunity(ctx: Context, json: String) { enArriere { try { File(ctx.filesDir, "community.json").writeTextAtomic(json) } catch (_: Exception) {} } }
     fun loadCommunity(ctx: Context): String? = try { File(ctx.filesDir, "community.json").takeIf { it.exists() }?.readText() } catch (_: Exception) { null }
 
     fun loadFiches(ctx: Context): List<Fiche> = try { Fiches.fromJson(File(ctx.filesDir, "fiches.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
     fun saveFiches(ctx: Context, l: List<Fiche>) { try { File(ctx.filesDir, "fiches.json").writeTextAtomic(Fiches.toJson(l)) } catch (_: Exception) {} }
     fun loadCommunityFiches(ctx: Context): List<Fiche> = try { Fiches.fromJson(File(ctx.filesDir, "fiches-community.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
-    fun saveCommunityFiches(ctx: Context, l: List<Fiche>) { try { File(ctx.filesDir, "fiches-community.json").writeTextAtomic(Fiches.toJson(l)) } catch (_: Exception) {} }
+    fun saveCommunityFiches(ctx: Context, l: List<Fiche>) { enArriere { try { File(ctx.filesDir, "fiches-community.json").writeTextAtomic(Fiches.toJson(l)) } catch (_: Exception) {} } }
 
     private fun etatsFile(ctx: Context, name: String) = File(ctx.filesDir, name)
     fun loadEtats(ctx: Context): List<Etat> = try { Etats.fromJson(etatsFile(ctx, "etats.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
     fun saveEtats(ctx: Context, l: List<Etat>) { try { etatsFile(ctx, "etats.json").writeTextAtomic(Etats.toJson(l)) } catch (_: Exception) {} }
     fun loadCommunityEtats(ctx: Context): List<Etat> = try { Etats.fromJson(etatsFile(ctx, "etats-community.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
-    fun saveCommunityEtats(ctx: Context, l: List<Etat>) { try { etatsFile(ctx, "etats-community.json").writeTextAtomic(Etats.toJson(l)) } catch (_: Exception) {} }
+    fun saveCommunityEtats(ctx: Context, l: List<Etat>) { enArriere { try { etatsFile(ctx, "etats-community.json").writeTextAtomic(Etats.toJson(l)) } catch (_: Exception) {} } }
     fun loadPastilles(ctx: Context): List<Pastille> = try { Pastilles.fromJson(etatsFile(ctx, "pastilles.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
     fun savePastilles(ctx: Context, l: List<Pastille>) { try { etatsFile(ctx, "pastilles.json").writeTextAtomic(Pastilles.toJson(l)) } catch (_: Exception) {} }
     fun loadCommunityPastilles(ctx: Context): List<Pastille> = try { Pastilles.fromJson(etatsFile(ctx, "pastilles-community.json").takeIf { it.exists() }?.readText() ?: "[]") } catch (e: Exception) { emptyList() }
-    fun saveCommunityPastilles(ctx: Context, l: List<Pastille>) { try { etatsFile(ctx, "pastilles-community.json").writeTextAtomic(Pastilles.toJson(l)) } catch (_: Exception) {} }
+    fun saveCommunityPastilles(ctx: Context, l: List<Pastille>) { enArriere { try { etatsFile(ctx, "pastilles-community.json").writeTextAtomic(Pastilles.toJson(l)) } catch (_: Exception) {} } }
 
     fun loadUser(ctx: Context): Pair<List<Station>, List<Releve>> {
         val f = File(ctx.filesDir, FILE)
@@ -184,13 +196,18 @@ object Store {
         } catch (e: Exception) {
             // Fichier illisible : on le garde de côté (jamais écrasé par du vide) pour pouvoir le récupérer.
             try { f.renameTo(File(f.parentFile, FILE + ".corrompu-" + System.currentTimeMillis())) } catch (_: Exception) {}
+            DiagLog.add("Fichier de saisies illisible : mis de côté (user_data.json.corrompu-…)")
+            prevenir(ctx, "Un fichier de saisies est illisible : il est gardé de côté sur le téléphone, pas effacé. Importez votre dernière sauvegarde.")
             Pair(emptyList(), emptyList())
         }
     }
 
     fun saveUser(ctx: Context, stations: List<Station>, releves: List<Releve>) {
-        File(ctx.filesDir, FILE).writeTextAtomic(userJson(stations, releves))
+        try { File(ctx.filesDir, FILE).writeTextAtomic(userJson(stations, releves)) }
+        catch (e: Exception) { DiagLog.add("Sauvegarde des relevés : ${e.javaClass.simpleName}"); prevenir(ctx, "Stockage plein ou illisible : vos relevés ne sont pas enregistrés. Libérez de la place.") }
     }
+
+    private fun prevenir(ctx: Context, texte: String) { try { android.widget.Toast.makeText(ctx, texte, android.widget.Toast.LENGTH_LONG).show() } catch (_: Exception) {} }
 
     fun loadCar(ctx: Context): String =
         ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE).getString("car", DEFAULT_CAR)?.let { canonicalCar(it) } ?: DEFAULT_CAR

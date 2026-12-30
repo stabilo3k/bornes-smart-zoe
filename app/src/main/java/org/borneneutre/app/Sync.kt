@@ -152,15 +152,34 @@ object Sync {
     @Volatile private var v12At = 0L
     @Volatile private var v12Ok = false
 
-    /** Sonde la base au plus une fois toutes les 6 h : vrai si les colonnes releves.motif et fiches.pastille existent. Sans elles, ces champs restent sur le téléphone. */
-    fun probeV12(): Boolean {
+    /** Sonde la base au plus une fois toutes les 6 h : vrai si les colonnes releves.motif et fiches.pastille existent, faux si le serveur dit qu'elles manquent (HTTP 400) ; ces champs restent alors sur le téléphone.
+     *  1.3.18 : null si la réponse n'est pas concluante (réseau, 429, 5xx) : rien n'est mémorisé ni envoyé, sinon le relevé partirait sans son motif et serait marqué « envoyé » pour toujours. */
+    fun probeV12(): Boolean? {
         val now = System.currentTimeMillis()
         if (now - v12At < 6L * 3600 * 1000) return v12Ok
-        v12Ok = try { call("releves?select=motif&limit=1", "GET", null).body != null && call("fiches?select=pastille&limit=1", "GET", null).body != null } catch (_: Exception) { return v12Ok }
-        v12At = now
+        val verdict: Boolean? = try { verdictV12(call("releves?select=motif&limit=1", "GET", null).code, call("fiches?select=pastille&limit=1", "GET", null).code) } catch (_: Exception) { null }
+        if (verdict == null) { DiagLog.add("sonde serveur 1.2 : réponse non concluante, envoi reporté"); return null }
+        v12Ok = verdict; v12At = now
         if (!v12Ok) DiagLog.add("serveur 1.2 (motif, pastille) : absent, champs gardés sur le téléphone")
         return v12Ok
     }
+
+    /** 2xx, 401 ou 403 des deux côtés = colonnes présentes (401/403 : lecture fermée) ; 400 d'un côté (colonne inconnue) = absentes ; tout autre code = non concluant. */
+    internal fun verdictV12(codeReleves: Int, codeFiches: Int): Boolean? {
+        fun presente(c: Int) = c in 200..299 || c == 401 || c == 403
+        return when {
+            presente(codeReleves) && presente(codeFiches) -> true
+            (presente(codeReleves) || codeReleves == 400) && (presente(codeFiches) || codeFiches == 400) -> false
+            else -> null
+        }
+    }
+
+    // Les deux statuts gardent les mots « en attente » : ils déclenchent la reprise au retour dans l'application (aRelancer).
+    internal const val STATUT_SANS_REPONSE = "envoi en attente : le serveur n'a pas répondu de façon concluante (nouvel essai au retour dans l'application)"
+    internal fun statutReseau(erreur: String) = "réseau indisponible ($erreur) : envoi et lecture en attente"
+
+    /** 1.3.18 : au retour dans l'application, un envoi resté « en attente » repart si la dernière tentative date de plus de 10 min. */
+    internal fun aRelancer(statut: String, dernierEssai: Long, maintenant: Long): Boolean = statut.contains("en attente") && maintenant - dernierEssai > 600_000L
 
     /** Lignes refusées définitivement par le serveur lors du dernier envoi (violation de contrainte) : affiché à l'utilisateur. */
     @Volatile var rejected = 0
@@ -168,6 +187,11 @@ object Sync {
     /** État du dernier envoi, affiché à l'écran pour le diagnostic. */
     @Volatile var status: String = ""
     @Volatile private var lastCode: String = ""
+
+    // Lectures communautaires par les vues publiques du serveur (jamais par les tables).
+    internal const val LIRE_ETATS = "etats_publics?select=client_id,station_id,kind,level,car,source,created_at"
+    internal const val LIRE_PASTILLES = "pastilles_dernier?select=client_id,station_id,code,tested,created_at"
+    internal const val LIRE_FICHES = "fiches_publiques?select=client_id,station_id,station_name,lat,lon,points,plugs,kw,contact,pastille,created_at"
 
     private const val POST = "releves?on_conflict=client_id"
     private const val PREFER = "resolution=ignore-duplicates,return=minimal"
@@ -199,9 +223,10 @@ object Sync {
     /** Envoie les nouveaux relevés puis télécharge tous les relevés partagés (par pages de 1 000). Null si le réseau ne répond pas. */
     fun sync(ctx: Context, userReleves: List<Releve>, stations: Map<String, Station>): Pair<String, Set<String>>? = try {
         val sent = loadSynced(ctx)
-        val v12 = probeV12()
+        val v12r = probeV12()
+        val v12 = v12r == true
         rejected = 0
-        val rows = toRows(userReleves, stations, deviceId(ctx), sent, v12)
+        val rows = if (v12r == null) JSONArray() else toRows(userReleves, stations, deviceId(ctx), sent, v12)
         var newSent = sent
         val priv = userReleves.count { stations[it.stationId]?.kind == "privee" }
         lastCode = ""
@@ -215,6 +240,7 @@ object Sync {
         val waiting = rows.length() - (newSent - sent).size
         if (rows.length() > 0 || waiting > 0) DiagLog.add("synchro : $waiting en attente / ${rows.length()} à envoyer")
         status = when {
+            v12r == null -> STATUT_SANS_REPONSE
             waiting > 0 -> "envoi en attente : $waiting relevé(s) ($lastCode)"
             rows.length() > 0 -> "${rows.length()} relevé(s) envoyé(s)" + (if (rejected > 0) ", dont $rejected refusé(s) par le serveur (ignoré(s))" else "") + (if (priv > 0) ", $priv privé(s) non envoyé(s)" else "")
             priv > 0 -> "$priv relevé(s) sur borne privée : non envoyés"
@@ -243,7 +269,7 @@ object Sync {
         }
         Pair(all.toString(), newSent)
     } catch (e: Exception) {
-        status = "réseau indisponible (${e.javaClass.simpleName})"
+        status = statutReseau(e.javaClass.simpleName)
         DiagLog.add("synchro : ${e.javaClass.simpleName} ${(e.message ?: "").take(60)}")
         null
     }
@@ -293,7 +319,8 @@ object Sync {
             p.edit().putStringSet("synced_etats", sent + done).apply()
         }
         val since = java.time.Instant.now().minusSeconds(14L * 24 * 3600).toString()
-        val r = call("etats?select=client_id,station_id,kind,level,car,source,created_at&created_at=gte.$since&order=created_at.desc&limit=1000", "GET", null)
+        // 1.3.18 : lecture par la vue etats_publics (heure arrondie) : la colonne created_at de la table n'est plus lisible.
+        val r = call("$LIRE_ETATS&created_at=gte.$since&order=created_at.desc&limit=1000", "GET", null)
         if (r.body == null) { DiagLog.add("lecture états : HTTP ${r.code} ${(r.err ?: "").take(90)}"); null } else r.body
     } catch (e: Exception) {
         DiagLog.add("états : ${e.javaClass.simpleName} ${(e.message ?: "").take(60)}")
@@ -307,7 +334,7 @@ object Sync {
     private fun probePastilles(): Boolean {
         val now = System.currentTimeMillis()
         if (now - pastAt < 6L * 3600 * 1000) return pastOk
-        pastOk = try { call("pastilles?select=client_id&limit=1", "GET", null).body != null } catch (_: Exception) { return pastOk }
+        pastOk = try { call("pastilles_dernier?select=client_id&limit=1", "GET", null).body != null } catch (_: Exception) { return pastOk }
         pastAt = now
         if (!pastOk) DiagLog.add("serveur pastilles : absent, observations gardées sur le téléphone")
         return pastOk
@@ -353,7 +380,8 @@ object Sync {
                 p.edit().putStringSet("synced_pastilles", sent + done).apply()
             }
             val since = java.time.Instant.now().minusSeconds(365L * 24 * 3600).toString()
-            val r = call("pastilles?select=client_id,station_id,code,tested,created_at&created_at=gte.$since&order=created_at.desc&limit=2000", "GET", null)
+            // 1.3.18 : vue pastilles_dernier (un sticker par téléphone, borne et jour ; date à midi).
+            val r = call("$LIRE_PASTILLES&created_at=gte.$since&order=created_at.desc&limit=2000", "GET", null)
             if (r.body == null) { DiagLog.add("lecture pastilles : HTTP ${r.code} ${(r.err ?: "").take(90)}"); null } else r.body
         }
     } catch (e: Exception) {
@@ -400,8 +428,8 @@ object Sync {
     fun syncFiches(ctx: Context, mine: List<Fiche>, stations: Map<String, Station>): String? = try {
         val p = ctx.getSharedPreferences("prefs", Context.MODE_PRIVATE)
         val sent = p.getStringSet("synced_fiches", emptySet()) ?: emptySet()
-        val v12 = probeV12()
-        val rows = ficheRows(mine, stations, deviceId(ctx), sent, v12)
+        val v12r = probeV12()
+        val rows = if (v12r == null) JSONArray() else ficheRows(mine, stations, deviceId(ctx), sent, v12r)
         if (rows.length() > 0) {
             val done = upload(rows) { body ->
                 try { val r = call("fiches?on_conflict=client_id", "POST", body, PREFER); DiagLog.add("envoi fiches : HTTP ${r.code} ${(r.err ?: "").take(90)}"); classify(r.code, r.err) }
@@ -409,9 +437,8 @@ object Sync {
             }
             p.edit().putStringSet("synced_fiches", sent + done).apply()
         }
-        val cols = "client_id,station_id,station_name,lat,lon,points,plugs,kw"
-        var r = call("fiches?select=$cols,contact${if (v12) ",pastille" else ""},created_at&order=created_at.desc&limit=2000", "GET", null)
-        if (r.body == null && r.code == 400) r = call("fiches?select=$cols,created_at&order=created_at.desc&limit=2000", "GET", null) // colonne contact absente avant la mise à jour SQL
+        // 1.3.18 : vue fiches_publiques (date à midi) : created_at et contact de la table ne sont plus lisibles.
+        val r = call("$LIRE_FICHES&order=created_at.desc&limit=2000", "GET", null)
         if (r.body == null) { DiagLog.add("lecture fiches : HTTP ${r.code} ${(r.err ?: "").take(90)}"); null } else r.body
     } catch (e: Exception) {
         DiagLog.add("fiches : ${e.javaClass.simpleName} ${(e.message ?: "").take(60)}")
