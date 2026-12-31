@@ -20,13 +20,13 @@ jobs:
           for t in releves_agreges etats pastilles fiches; do
             c=client_id; [ "$t" = "releves_agreges" ] && c=station_id
             n=$(curl -fsS --retry 3 --max-time 60 -D - -o /dev/null -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Prefer: count=exact" -H "Range: 0-0" "$URL/rest/v1/$t?select=$c" | grep -i '^content-range' | tr -d '\r')
-            echo "$t : $n"
+            [ -n "$n" ] && echo "$t : répond"
           done
       - name: Détection d'anomalies d'écriture (échoue si un seuil est dépassé)
         run: |
           set -euo pipefail
           a=$(curl -fsS --retry 3 --max-time 60 -X POST -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}' "$URL/rest/v1/rpc/anomalies")
-          echo "$a"
+          # La réponse n'est pas écrite au journal : ce journal est public.
           # Seuils d'alerte (inférieurs aux plafonds du serveur) : une alerte signale un pic à examiner, jamais une preuve d'abus.
           ko=$(echo "$a" | jq -r '[
             (if .releves_1h >= 400 then "relevés/h \(.releves_1h)" else empty end),
@@ -44,8 +44,8 @@ jobs:
             (if ((.etats_24h // 0) | tonumber) >= 1000 then "états/24h \(.etats_24h)" else empty end),
             (if ((.codes_lus_24h // 0) | tonumber) >= 500 then "codes lus/24h \(.codes_lus_24h)" else empty end),
             (if ((.telephone_max_codes_lus_24h // 0) | tonumber) >= 200 then "codes d un téléphone/24h \(.telephone_max_codes_lus_24h)" else empty end),
-            (if ((.journal_essai_total // 0) | tonumber) >= 1500 then "journaux d essai gardés \(.journal_essai_total)" else empty end),
+            (if ((.journal_essai_total // 0) | tonumber) >= 500 then "journaux d essai gardés \(.journal_essai_total)" else empty end),
             (if ((.base_mo // 0) | tonumber) >= 300 then "taille de la base (Mo) \(.base_mo)" else empty end)
           ] | join(" ; ")')
-          if [ -n "$ko" ]; then echo "::error::Anomalie : $ko (voir la procédure de purge dans docs/SUPABASE-MAJ-1.3.2-anti-abus.sql du dépôt privé)"; exit 1; fi
+          if [ -n "$ko" ]; then echo "::error::Anomalie : un seuil d'écriture est dépassé (voir la procédure interne)"; exit 1; fi
           echo "Aucune anomalie."
