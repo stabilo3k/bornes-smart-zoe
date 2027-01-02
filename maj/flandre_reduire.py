@@ -58,13 +58,16 @@ def dater(sites, out, aujourdhui=None):
 
 def lire(p):
     if os.path.isdir(p):
-        R = []
+        R = []; vues = set()   # le 02/01/2027 la couche répète des lignes à l'identique : une seule est gardée
         for f in sorted(glob.glob(os.path.join(p, "p*.json")), key=lambda x: int(''.join(c for c in os.path.basename(x) if c.isdigit()) or 0)):
             for ft in json.load(open(f))["features"]:
                 q = ft["properties"]
+                cle = json.dumps(q, sort_keys=True)
+                if cle in vues: continue
+                vues.add(cle)
                 R.append({"id": q["uniek_identificatienummer"], "uitbater": q["uitbater"], "kw": q["maximaal_vermogen_kw"],
                           "stroom": q["stroomtype"], "lat": q["latitude"], "lon": q["longitude"], "gemeente": q["gemeente"],
-                          "adres": q["adres"], "evse": q["evse"], "toegang": q["toegankelijkheid"]})
+                          "adres": q["adres"], "evse": q.get("evse"), "toegang": q["toegankelijkheid"]})
         return [r for r in R if not (round(r["lat"], 2) == r["lat"] and round(r["lon"], 2) == r["lon"])]  # positions « rondes » de remplissage (passe 5, B03)
     return Q.charge(p)
 def main(src, out, qual, attendu=None):

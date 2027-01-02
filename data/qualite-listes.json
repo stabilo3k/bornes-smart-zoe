@@ -1,8 +1,8 @@
 {
- "date": "2026-12-06",
- "lignes": 89585,
- "positions": 22411,
- "positions_ac": 21416,
+ "date": "2027-01-02",
+ "lignes": 93828,
+ "positions": 22997,
+ "positions_ac": 21970,
  "communes": 285,
  "communes_liste": [
   "Aalst",
@@ -292,23 +292,23 @@
   "Zwevegem"
  ],
  "sans_coordonnees": 0,
- "coord_entieres": 6,
+ "coord_entieres": 0,
  "evse_doubles": 0,
  "stroom": {
-  "ac_3_phase": 80735,
-  "dc": 6024,
-  "ac_1_phase": 2826
+  "ac_3_phase": 84828,
+  "ac_1_phase": 2927,
+  "dc": 6073
  },
- "id_doubles": 39,
- "exploitants_vides": 10,
- "positions_ac_mixtes": 281,
- "ac_mixtes_pct": 1.31,
- "dc_kw_faible": 44,
+ "id_doubles": 17,
+ "exploitants_vides": 9,
+ "positions_ac_mixtes": 295,
+ "ac_mixtes_pct": 1.34,
+ "dc_kw_faible": 36,
  "alertes": [],
  "reference": {
-  "date": "2026-12-06",
-  "lignes": 89585,
-  "positions_ac": 21416,
+  "date": "2027-01-02",
+  "lignes": 93828,
+  "positions_ac": 21970,
   "communes_liste": [
    "Aalst",
    "Aalter",
