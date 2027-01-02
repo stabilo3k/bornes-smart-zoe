@@ -23,9 +23,15 @@ jobs:
             [ -n "$n" ] && echo "$t : répond"
           done
       - name: Détection d'anomalies d'écriture (échoue si un seuil est dépassé)
+        env:
+          ALERTE_JETON: ${{ secrets.ALERTE_JETON }}
         run: |
           set -euo pipefail
-          a=$(curl -fsS --retry 3 --max-time 60 -X POST -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}' "$URL/rest/v1/rpc/anomalies")
+          # Le jeton vient du secret GitHub ALERTE_JETON ; il passe par l'entrée standard, jamais par la ligne de commande.
+          [ -n "${ALERTE_JETON:-}" ] || { echo "::error::Secret ALERTE_JETON absent"; exit 1; }
+          a=$(jq -n '{p_jeton: env.ALERTE_JETON}' | curl -fsS --retry 3 --max-time 60 -X POST -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" --data-binary @- "$URL/rest/v1/rpc/anomalies_j")
+          # Réponse attendue : un objet avec le compteur releves_1h, sinon le contrôle échoue (pas de « aucune anomalie » à vide).
+          echo "$a" | jq -e 'type == "object" and has("releves_1h")' >/dev/null || { echo "::error::Réponse inattendue"; exit 1; }
           # La réponse n'est pas écrite au journal : ce journal est public.
           # Seuils d'alerte (inférieurs aux plafonds du serveur) : une alerte signale un pic à examiner, jamais une preuve d'abus.
           ko=$(echo "$a" | jq -r '[
